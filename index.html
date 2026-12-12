@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e1015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clover English">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>English Coach</title>
+<meta name="claude:search" content="Application d’apprentissage de l’anglais pour francophones visant le niveau B2. Parcours de missions variées : construction de phrases, connecteurs logiques, lecture, expression orale, discussion vocale corrigée en direct avec un personnage, vocabulaire, bilans de niveau et barre de progression vers B2. Corrections expliquées en français, contenu renouvelé à chaque mission.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1d2330;--mut:#667085;--ac:#2f5bea;--acl:#e8eefe;--ok:#1a8a4a;--okb:#e3f5ea;--ko:#c2392b;--kob:#fdeceb;--bd:#e3e1da;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1e222d;--tx:#eceff5;--mut:#9aa3b5;--ac:#7a9bff;--acl:#232c4a;--ok:#4cc582;--okb:#16301f;--ko:#ff7b6b;--kob:#3a1d1a;--bd:#2d3342}}
+:root[data-theme="dark"]{--bg:#14171f;--card:#1e222d;--tx:#eceff5;--mut:#9aa3b5;--ac:#7a9bff;--acl:#232c4a;--ok:#4cc582;--okb:#16301f;--ko:#ff7b6b;--kob:#3a1d1a;--bd:#2d3342}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:10px 14px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button.on{background:var(--acl);border-color:var(--ac);font-weight:600}
+button.bad{background:var(--kob);border-color:var(--ko)}
+button:disabled{opacity:.5;cursor:default}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left}
+.q{font-size:20px;margin:4px 0}
+.q2{font-size:18px;margin:10px 0}
+.tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ac)}
+.bar.lv{height:14px}
+.zone{min-height:54px;border:2px dashed var(--bd);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.fb{border-radius:12px;padding:14px;margin-top:14px}
+.fb.ok{background:var(--okb);border:1px solid var(--ok)}
+.fb.ko{background:var(--kob);border:1px solid var(--ko)}
+.fb b{display:block;margin-bottom:4px}
+textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);min-height:70px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.passage{white-space:pre-line;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0;font-size:16px}
+.chat{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.bub{max-width:85%;padding:9px 12px;border-radius:12px}
+.bub.ai{background:var(--acl);align-self:flex-start}
+.bub.me{background:var(--bg);border:1px solid var(--bd);align-self:flex-end}
+.topics{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.topics button{padding:6px 10px;font-size:14px}
+.fixline{font-size:13px;color:var(--ko);margin:-4px 0 8px;align-self:flex-end;max-width:90%}
+.note{font-size:13px;background:var(--okb);border-radius:10px;padding:6px 10px;margin:-2px 0 6px;align-self:flex-start;max-width:90%}
+.orb{width:120px;height:120px;border-radius:50%;font-size:42px;background:var(--ac);color:#fff;border:none;margin:18px auto;display:block;cursor:pointer}
+.orb.live{background:var(--ko);animation:pulse 1.3s infinite}
+.orb.speak{background:var(--ok)}
+.orb:disabled{opacity:.4}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,57,43,.55)}70%{box-shadow:0 0 0 22px rgba(194,57,43,0)}100%{box-shadow:0 0 0 0 rgba(194,57,43,0)}}
+.line{font-size:20px;text-align:center;min-height:90px;padding:6px 8px;line-height:1.45}
+.dotgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:10px}
+.dg{height:14px;border-radius:4px;background:var(--bd)}
+.dg.d{background:var(--ac)}
+.dg.c{background:var(--acl);outline:2px solid var(--ac)}
+details summary{cursor:pointer;margin-bottom:8px}
+html:root:root,:root:root{color-scheme:dark;--bg:#0e1015;--card:#1a1e28;--tx:#f4efe2;--mut:#9aa0ad;--ac:#2fa35a;--acl:#1c3324;--ok:#2fa35a;--okb:#16301f;--ko:#e0493f;--kob:#3a1a1a;--bd:#2b3140;--gold:#f2c14e;--gold2:#b8862a;--shadow:#16713c}
+body{background:radial-gradient(circle at 50% 0,#1d2a1e 0,#0e1015 55%) fixed;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:0}
+main{max-width:520px;padding:0 16px 110px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;margin-bottom:6px}
+.top h1{color:var(--gold);font-weight:900;font-size:22px;text-shadow:0 2px 0 #5a3d0c}
+.pills{gap:6px}
+.pill{background:transparent;border:2px solid var(--bd);border-radius:12px;padding:3px 9px;font-weight:900;color:var(--tx)}
+.pill:nth-child(2){color:var(--gold);border-color:var(--gold2)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;box-shadow:0 4px 0 var(--bd)}
+.hero{display:flex;gap:14px;align-items:center;border-color:var(--gold2)}
+.mascot{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3fbf6f,#14532d);display:grid;place-items:center;font-size:34px;border:3px solid var(--gold)}
+button{border-radius:14px;border:2px solid var(--bd);border-bottom:5px solid var(--bd);font-weight:900;letter-spacing:.02em;background:var(--card);color:var(--tx);transition:transform .05s}
+button:active:not(:disabled){transform:translateY(3px);border-bottom-width:2px}
+button.p{background:var(--ac);border-color:var(--shadow);border-bottom-color:var(--shadow);color:#fff;text-transform:uppercase}
+button.p:disabled{opacity:.5}
+button.on{background:var(--okb);border-color:var(--ok);border-bottom-color:var(--shadow);color:var(--tx)}
+button.bad{background:var(--kob);border-color:var(--ko);border-bottom-color:#8c2a24}
+.opts button{border-bottom-width:5px;font-weight:800;text-transform:none}
+.q{font-size:22px;font-weight:900;line-height:1.25}
+.q2{font-weight:800}
+.tag{color:var(--gold);font-weight:900;font-size:12px}
+.bar{height:12px;background:#262b37;border-radius:9px}
+.bar i{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.bar.lv i{background:linear-gradient(90deg,#16713c,var(--ac))}
+.fb{border-radius:16px}
+.fb.ok{border-width:2px}
+.bub.ai{background:#1f2a24;border:2px solid #2d4a37}
+.bub.me{background:var(--card);border:2px solid var(--bd)}
+.bub{font-weight:700}
+.orb{background:var(--ac);border-bottom:8px solid var(--shadow);width:128px;height:128px}
+.orb.live{background:var(--ko);border-bottom-color:#8c2a24}
+.orb.speak{background:var(--gold);border-bottom-color:var(--gold2);color:#1a1200}
+.line{font-weight:800}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0 10px}
+.node-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .3s}
+.node{width:74px;height:74px;border-radius:50%;font-size:30px;padding:0;border-bottom-width:7px;display:grid;place-items:center}
+.node.done{background:var(--gold);border-color:#e9b13a;border-bottom-color:var(--gold2);color:#1a1200}
+.node.cur{background:var(--ac);border-color:#3fbf6f;border-bottom-color:var(--shadow);animation:bob 1.6s ease-in-out infinite;box-shadow:0 0 0 10px rgba(47,163,90,.18)}
+.node.lock{background:#262b37;border-color:#303646;border-bottom-color:#1a1d25;filter:grayscale(1);opacity:.6}
+.node.bilan{width:90px;height:90px;background:#8b1d25;border-color:#b3323c;border-bottom-color:#4e0f14;font-size:34px}
+.node.bilan.cur{background:#c8323c;border-color:var(--gold);border-bottom-color:#7a1b22}
+.node.bilan.done{background:var(--gold);border-color:#e9b13a;border-bottom-color:var(--gold2)}
+.nlabel{font-size:12px;color:var(--mut);font-weight:900}
+.bonus{width:100%;margin-top:6px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:10;background:var(--card);border-top:2px solid var(--bd);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center}
+.tabs button{flex:1;max-width:160px;background:transparent;border:2px solid transparent;color:var(--mut);font-size:12px;line-height:1.2;padding:6px 4px;border-radius:14px}
+.tabs button.on{color:var(--gold);background:rgba(242,193,78,.12);border-color:var(--gold2)}
+.dg{border-radius:6px}
+.dg.c{background:var(--ac);outline:2px solid #3fbf6f}
+.dg.d{background:var(--gold)}
+.fixline2{padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge{border:2px solid var(--bd);border-radius:14px;padding:8px;font-size:13px}
+.badge.got{border-color:var(--gold2)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.looks button{font-size:14px;padding:8px}
+.looks button.on{border-color:var(--gold)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs button{font-size:14px;padding:10px 6px}
+.flash{min-height:140px;border:2px solid var(--gold2);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:14px;margin:10px 0;background:var(--card)}
+.gcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-bottom:10px;padding:14px}
+.gico{font-size:28px;width:40px;text-align:center}
+.actions{position:sticky;bottom:86px;z-index:4;background:var(--card);border:2px solid var(--bd);border-radius:16px;padding:10px;box-shadow:0 -6px 16px rgba(0,0,0,.35)}
+.b-clr{background:#262b37;border-color:#3a4150;border-bottom-color:#1a1d25;color:var(--tx)}
+.b-skip{background:#3a2a12;border-color:#8a6a1f;border-bottom-color:#5c4412;color:var(--gold)}
+.b-chk{background:var(--ac);border-color:var(--shadow);border-bottom-color:var(--shadow);color:#fff;font-weight:900;text-transform:uppercase}
+.b-chk:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><h1>🍀 Clover English</h1><div class="pills" id="pills"></div></header>
+<div class="tabs"><button id="t1" class="on">🗺️<br>Parcours</button><button id="t3">🍀<br>Asta</button><button id="t2">📊<br>Progrès</button></div>
+<div id="app"></div>
+</main>
+<script>
+const CH=["Se présenter et entretien","Au bureau : réunions","Emails et messages pro","Logement et vie quotidienne","Banque et administration","Téléphone et rendez-vous","Shopping et restaurant","Voyages et transports","Opinions et débats","Récits, projets et souvenirs"];
+const BASE=["build","connect","shadow","read","fix","listen","dialogue","connect","write","speak"];
+function typesFor(c){const t=BASE.slice();if(c%3===1)t[9]="chat";return t}
+const LBL={build:"Construire des phrases",connect:"Mots de liaison",speak:"Parler à voix haute",read:"Lecture",fix:"Repérer l’erreur",quiz:"Quiz express",dialogue:"Dialogue à compléter",write:"Écrire",chat:"Discussion corrigée",test:"Bilan de niveau"};
+const ICO={build:"🧩",connect:"🔗",speak:"🎤",read:"📖",fix:"🔍",quiz:"⚡",dialogue:"💬",write:"✍️",chat:"🗨️",test:"🏁"};
+const KIND={build:"build",connect:"mc",quiz:"mc",read:"mc",fix:"mc",dialogue:"mc",speak:"speak",write:"write",chat:"chat",test:"mc"};
+const GOAL=2,KEY="englishCoach.v2",PRAISE=["✓ Bien joué !","✓ Excellent !","✓ Nickel !","✓ Top !","✓ Exactement !"];
+const SPEC={
+build:'Exactement 4 questions au format {"k":"build","fr":"phrase française à traduire","en":["traduction correcte","variante correcte"],"x":["un mot en trop, ou []"],"why":"règle expliquée en français"}. La traduction doit utiliser les mots de la phrase, sans ponctuation. L’anglais doit être grammaticalement parfait (ex. « je viens d’arriver » = I have just arrived, jamais I am just arrived).',
+connect:'Exactement 4 questions au format {"k":"mc","q":"phrase en anglais avec un trou ___ à compléter par un connecteur logique","o":["4 connecteurs ou expressions différents, dont un seul convient"],"a":index,"why":"explication en français de la logique (contraste, cause, conséquence, condition, ajout) et de la grammaire qui suit (although + phrase, despite + nom ou -ing, because of + nom)"}. Varie les logiques. Choisis parmi however, although, even though, despite, whereas, unless, otherwise, therefore, as a result, in addition, while, so that.',
+quiz:'4 questions au format {"k":"mc","q":"phrase en anglais avec un trou ___","o":["A","B","C","D"],"a":index,"why":"explication en français"}.',
+read:'Un texte "passage" de 120 à 160 mots, de niveau B2 : un court article d’actualité, une situation de la vie quotidienne ou du travail, avec un vocabulaire de registre soutenu et une idée à déduire du contexte et exactement 3 questions au format {"k":"mc","q":"question en anglais","o":["4 options"],"a":index,"why":"explication en français qui cite la partie du texte utile"}.',
+speak:'Exactement 3 questions au format {"k":"speak","en":"phrase anglaise naturelle de 8 à 16 mots à lire à voix haute","fr":"traduction","why":"conseil de prononciation ou d’intonation en français"}.',
+fix:'4 questions au format {"k":"mc","q":"Quelle phrase est correcte ?","o":["4 phrases en anglais : une seule est juste, les 3 autres ont chacune une erreur typique de francophone"],"a":index,"why":"quelle erreur et pourquoi, en français"}.',
+dialogue:'Un dialogue "passage" de 4 à 6 répliques au format "A: ...\\nB: ..." avec exactement 3 trous marqués ___, puis exactement 3 questions au format {"k":"mc","q":"consigne en anglais sur le trou à compléter","o":["4 options"],"a":index,"why":"explication en français"}.',
+write:'Exactement 1 question au format {"k":"write","p":"consigne en français demandant 2 à 3 phrases en anglais sur une situation concrète"}.',
+chat:'Exactement 4 questions au format {"k":"chat"} (quatre tours de conversation). Ajoute "scene" (contexte en français, une phrase), "persona" (qui est le personnage et son rôle, en français), "opening" (sa première réplique en anglais, une question ouverte). Le personnage est naturel et sympathique et parle de sujets concrets liés au thème.',
+test:'Un BILAN DE NIVEAU : exactement 12 questions au format {"k":"mc","q":"phrase ou consigne en anglais avec un trou ___ si besoin","o":["4 options"],"a":index,"why":"explication en français"}. Mélange : temps verbaux (perfect, conditionnels, passif), connecteurs logiques, prépositions, vocabulaire, discours rapporté, ordre des mots. Difficulté B1 avancé à B2, couvre large.'
+};
+const FB_VOC=[
+{k:"mc",q:"« deadline » signifie :",o:["retard","date limite","réunion","salaire"],a:1,why:"A deadline est une date limite. « To meet a deadline » = respecter une échéance."},
+{k:"mc",q:"« colleague » signifie :",o:["client","voisin","collègue","patron"],a:2,why:"« My colleague Tom » = mon collègue Tom."},
+{k:"mc",q:"« rent » signifie :",o:["le loyer","la facture","le contrat","la caution"],a:0,why:"« How much is the rent? » = Combien coûte le loyer ?"},
+{k:"mc",q:"« appointment » signifie :",o:["un rendez-vous","une promotion","une excuse","un billet"],a:0,why:"« I have an appointment at 10 » = J’ai rendez-vous à 10 h."},
+{k:"mc",q:"« to hire » signifie :",o:["licencier","embaucher","former","payer"],a:1,why:"« They are hiring » = ils recrutent."}
+];
+const FB={
+build:[{title:"Premiers pas au travail",qs:[
+{k:"build",fr:"Je travaille ici depuis trois ans.",en:["I have worked here for three years","I have been working here for three years"],x:["since","am"],why:"Une durée qui continue jusqu’à aujourd’hui se dit avec le present perfect et for + durée. Since sert à donner un point de départ (since 2023)."},
+{k:"build",fr:"Pouvez-vous m’aider, s’il vous plaît ?",en:["Could you help me please","Could you please help me","Can you help me please","Can you please help me"],x:["do"],why:"Demande polie : Could ou Can, puis le verbe sans « to »."},
+{k:"build",fr:"Je cherche un appartement près de mon travail.",en:["I am looking for an apartment near my work","I am looking for a flat near my work"],x:["to"],why:"Look for = chercher. La préposition for est obligatoire."}]}],
+connect:[{title:"Mais, donc, pourtant",qs:[
+{k:"mc",q:"I love this city, ___ the rent is very high.",o:["although","therefore","unless","in addition"],a:0,why:"Contraste entre deux idées : although + une phrase complète."},
+{k:"mc",q:"It was raining, ___ we went for a walk anyway.",o:["so","although","despite","otherwise"],a:1,why:"Contraste : although + phrase. Despite exige un nom ou un -ing (despite the rain)."},
+{k:"mc",q:"Bring a coat, ___ you will be cold.",o:["however","otherwise","whereas","even though"],a:1,why:"Otherwise = sinon : la conséquence négative si l’on ne fait pas l’action."}]}],
+quiz:[{title:"Éclair grammatical",qs:[
+{k:"mc",q:"I ___ in London since 2019.",o:["live","have lived","am living","lived"],a:1,why:"Since + un point de départ qui dure encore : present perfect."},
+{k:"mc",q:"She is good ___ maths.",o:["in","at","on","with"],a:1,why:"Good at : une collocation à mémoriser."},
+{k:"mc",q:"If I ___ more time, I would learn Spanish.",o:["have","had","will have","would have"],a:1,why:"Second conditionnel : if + prétérit, would + verbe."}]}],
+speak:[{title:"Échauffement vocal",qs:[
+{k:"speak",en:"Could you tell me where the nearest station is?",fr:"Pourriez-vous me dire où se trouve la station la plus proche ?",why:"Le son « st » de nearest est net, et la voix monte légèrement sur station."},
+{k:"speak",en:"I have been working on this project for two years.",fr:"Je travaille sur ce projet depuis deux ans.",why:"Have se prononce de façon faible, proche de /əv/."},
+{k:"speak",en:"I am really looking forward to meeting the team.",fr:"Je suis vraiment impatient de rencontrer l’équipe.",why:"Enchaîne « looking forward » sans couper, et garde meeting bien distinct."}]}],
+read:[{title:"Message du propriétaire",passage:"Hi Sarah,\nThanks for your message. The flat is available from the first of March. The rent is 1,200 pounds a month, bills not included. Unfortunately, pets are not allowed, but we can discuss it if you have a cat or a fish. Viewings are possible on Tuesday or Thursday after 6 pm.\nBest, Mark",qs:[
+{k:"mc",q:"When is the flat available?",o:["Immediately","On the first of March","In June","On Tuesday"],a:1,why:"Le texte dit « from the first of March »."},
+{k:"mc",q:"What is NOT included in the rent?",o:["Water","Bills","Furniture","Parking"],a:1,why:"« bills not included » : les factures ne sont pas comprises."},
+{k:"mc",q:"What does Mark suggest about pets?",o:["They are always welcome","They are forbidden without exception","Sarah could discuss it with him","He will move out"],a:2,why:"« we can discuss it » : une négociation reste possible."}]}],
+fix:[{title:"Les pièges classiques",qs:[
+{k:"mc",q:"Quelle phrase est correcte ?",o:["I am agree with you.","I agree with you.","I am agreeing you.","I agree you."],a:1,why:"Agree ne se met ni au progressif ni avec be. Le piège vient de « je suis d’accord », traduit à tort par be + agree."},
+{k:"mc",q:"Quelle phrase est correcte ?",o:["I am working here since 2020.","I have been working here since 2020.","I work here since 2020.","I was working here since 2020."],a:1,why:"Since + une date de départ qui dure encore : present perfect ou present perfect continuous."},
+{k:"mc",q:"Quelle phrase est correcte ?",o:["Can you explain me this?","Can you explain this to me?","Can you explain to me this?","Can you explain me this, please?"],a:1,why:"Explain + l’objet, puis to + la personne : explain this to me."}]}],
+dialogue:[{title:"Au téléphone avec la recruteuse",passage:"A: Hello, this is Emma from HR. Is this a good time to talk?\nB: Yes, absolutely. ___\nA: Great. Could you tell me a bit about your experience?\nB: Of course. I ___ marketing for five years.\nA: Perfect. And why are you ___ this position?",qs:[
+{k:"mc",q:"Best reply for the first gap?",o:["Yes, absolutely. Go ahead.","Yes, absolutely. I am agree.","Yes, absolutely. How are you?","Yes, absolutely. Good."],a:0,why:"« Go ahead » invite naturellement l’autre à parler."},
+{k:"mc",q:"Which verb fits the second gap?",o:["did","have been doing","was doing","do"],a:1,why:"Une expérience qui dure encore : present perfect continuous."},
+{k:"mc",q:"Which expression fits the third gap?",o:["applying to","applying at","apply for","applying on"],a:2,why:"On postule à un poste avec apply for."}]}],
+write:[{title:"Ta première présentation",qs:[{k:"write",p:"Présente-toi en 2 à 3 phrases à un nouveau collègue : ton métier, depuis quand tu l’exerces, et ce que tu aimes dans ton travail."}]}],
+test:[{title:"Bilan de niveau",qs:[
+{k:"mc",q:"If I had known about the meeting, I ___ earlier.",o:["would come","would have come","came","had come"],a:1,why:"Troisième conditionnel : would have + participe passé."},
+{k:"mc",q:"The report ___ by the team last week.",o:["wrote","was written","has written","is writing"],a:1,why:"Passif au passé : was + participe passé."},
+{k:"mc",q:"I’m not going out ___ it stops raining.",o:["although","unless","whereas","despite"],a:1,why:"Unless = à moins que."},
+{k:"mc",q:"She asked me ___ I was happy in my new job.",o:["that","if","what","when"],a:1,why:"Question fermée rapportée : if ou whether."}]}]
+};
+function load0(){return{xp:0,n:0,days:{},ch:{},hist:[],miss:[],lvl:0,tests:{},voc:{ok:0,n:0},talk:{msgs:[],facts:[],topic:"libre"},upd:0}}
+let S=load0(),EX=null,view="home",sampleFn=null,dbDoc=null,DICT=null,dictRec=null,resetArm=false;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(load0(),JSON.parse(r))}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ds=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=()=>ds(0),ago=n=>ds(n);
+function streak(){let n=0,i=(S.days[today()]||0)>=GOAL?0:1;while((S.days[ago(i)]||0)>=GOAL){n++;i++}return n}
+function chapDoneN(c){return Object.keys(S.ch[c]||{}).length}
+function testDue(c){return c%3===2&&chapDoneN(c)===10&&!S.tests[c]}
+function unlocked(c){if(c===0)return true;if(chapDoneN(c-1)!==10)return false;if((c-1)%3===2&&!S.tests[c-1])return false;return true}
+function nextSlot(c,s){if(s<0)return null;if(s<9)return[c,s+1];if(c<9&&unlocked(c+1))return[c+1,0];return null}
+function lvlLabel(l){return l>=100?"B2 atteint 🎉":l>=70?"B1+ · presque B2":l>=35?"B1 solide":"B1 (début)"}
+function levelBar(){return `<div class="bar lv"><i style="width:${S.lvl}%"></i></div><p class="mut" style="margin:4px 0 0"><b>${S.lvl}/100</b> · ${lvlLabel(S.lvl)} → objectif B2</p>`}
+function persist(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ clearTimeout(persist.t);persist.t=setTimeout(()=>{if(dbDoc)dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{})},800)}
+function norm(s){s=String(s).toLowerCase().replace(/[’‘]/g,"'");
+ [["can't","cannot"],["won't","will not"],["i'm","i am"],["don't","do not"],["doesn't","does not"],["there's","there is"],["it's","it is"],["i've","i have"],["i'd","i would"],["you're","you are"],["didn't","did not"],["isn't","is not"],["haven't","have not"],["hasn't","has not"],["we're","we are"],["they're","they are"]].forEach(([a,b])=>s=s.split(a).join(b));
+ return s.replace(/[.,!?;:"«»()]/g,"").replace(/\s+/g," ").trim()}
+function match(t,h){const T=norm(t).split(" "),H=norm(h).split(" ").filter(Boolean),used=H.map(()=>false),missing=[];let m=0;
+ T.forEach(w=>{const k=H.findIndex((x,i)=>!used[i]&&x===w);if(k>=0){used[k]=true;m++}else missing.push(w)});return{ratio:m/T.length,missing}}
+function say(t,onend,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=rate||0.95;u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+function stopListen(discard){if(dictRec){dictRec.discard=!!discard;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}}}
+function stopAll(){stopListen(true);try{speechSynthesis.cancel()}catch(e){}}
+function listen(){return new Promise((res,rej)=>{if(!DICT)return rej();dictRec={txt:"",live:"",res};DICT.start().catch(e=>{dictRec=null;rej(e)})})}
+function pills(){$("pills").innerHTML=`<span class="pill">🔥 ${streak()}</span><span class="pill">🏅 ${rankName()} · ${S.xp} XP</span><span class="pill">🎯 ${lvlLabel(S.lvl)}</span>`}
+
+function promptFor(type,theme){
+ const avoid=S.hist.slice(-25),weak=S.miss.slice(-5);
+ const extra=type==="read"||type==="dialogue"||type==="listen"?',"passage":"..."':type==="chat"?',"scene":"...","persona":"...","opening":"..."':"";
+ const vocab=(type==="chat"||type==="test")?"":',"vocab":[5 questions de vocabulaire]';
+ const vocabSpec=(type==="chat"||type==="test")?"":'\nAjoute aussi "vocab" : exactement 5 questions de vocabulaire au format {"k":"mc","q":"« mot anglais » signifie :","o":["4 traductions françaises"],"a":index,"why":"exemple d’emploi en anglais avec le mot"}. Choisis des mots et expressions parmi '+vocabTier()+', utiles pour vivre et travailler dans un pays anglophone, pour se faire des amis, liés au thème.';
+ return `Tu es un professeur d’anglais bienveillant et original. Élève francophone de niveau intermédiaire (B1/B2) qui veut vivre et travailler dans un pays anglophone. Crée un contenu NOUVEAU, varié et amusant (petit scénario, prénom, situation concrète, humour léger) sur le thème : « ${theme} ». Type : ${type}.
+${SPEC[type]}${vocabSpec}
+Règles : anglais naturel (britannique ou américain), explications courtes en français. Pour les questions à trou ___, les choix sont des mots ou expressions courtes (1 à 4 mots), jamais des phrases complètes.${weak.length?`\nInsiste un peu sur ces difficultés déjà rencontrées : ${JSON.stringify(weak)}`:""}
+Ne réutilise aucune de ces phrases déjà vues : ${JSON.stringify(avoid)}
+Réponds UNIQUEMENT par un objet JSON {"title":"titre court et drôle en français"${extra}${vocab},"qs":[...]}, sans texte autour et sans balises.`}
+function validMc(q){return !!q&&q.k==="mc"&&!!q.q&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length&&(!/___/.test(q.q)||q.o.every(o=>String(o).trim().split(" ").length<=4))}
+function valid(j,type){
+ if(!j||!Array.isArray(j.qs)||!j.qs.length)return false;
+ if((type==="read"||type==="dialogue"||type==="listen")&&!j.passage)return false;
+ if(type==="chat")return !!j.opening&&!!j.persona&&!!j.scene&&j.qs.length>=3&&j.qs.every(q=>q&&q.k==="chat");
+ if(type==="test")return j.qs.length>=6&&j.qs.every(validMc);
+ return j.qs.every(q=>{if(!q||q.k!==KIND[type])return false;
+  if(q.k==="mc")return validMc(q);
+  if(q.k==="build")return !!q.fr&&Array.isArray(q.en)&&q.en.length>0;
+  if(q.k==="speak")return typeof q.en==="string"&&q.en.length>0;
+  if(q.k==="write")return !!q.p;return false})}
+async function makeEx(type,c){
+ if(type==="chat"&&!sampleFn)type="connect";
+ if(sampleFn){for(let t=0;t<2;t++){try{
+  const r=await sampleFn(promptFor(type,CH[c]),{cache:false,modelTier:"quick"});
+  const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+  if(valid(j,type)){
+   let vocab=[];
+   if(type!=="chat"&&type!=="test"){vocab=bankVocab()}
+   return{type,title:j.title||LBL[type],passage:j.passage||"",qs:j.qs,vocab,scene:j.scene,persona:j.persona,opening:j.opening}
+  }}catch(e){}}}
+ if(!FB[type])type="connect";
+ const pool=FB[type],p=pool[Math.floor(Math.random()*pool.length)];
+ return{type,title:p.title,passage:p.passage||"",qs:p.qs,vocab:(type==="test")?[]:bankVocab()};
+}
+function typeAt(c,s){return typesFor(c)[s]}
+async function startEx(c,slot){
+ const type=slot===-2?"test":slot>=0?typeAt(c,slot):BASE[Math.floor(Math.random()*BASE.length)];
+ stopAll();view="ex";
+ $("app").innerHTML=`<div class="card"><p class="mut">${ICO[type]} Je prépare ${type==="test"?"ton bilan":"une mission inédite"}…</p></div>`;
+ const ex=await makeEx(type,c);
+ const qs=mixIn(ex.qs.slice(),ex.vocab.map(v=>Object.assign({},v,{vocab:true})));
+ EX={c,slot,type:ex.type,title:ex.title,passage:ex.passage,qs,i:0,res:[],sent:false,lastFixes:[],chat:[],persona:ex.persona||"",scene:ex.scene||""};
+ if(ex.type==="chat")EX.chat=[{who:"ai",t:ex.opening}];
+ playQ();
+}
+function playQ(){
+ stopListen(true);
+ const q=EX.qs[EX.i];if(!q){S.run=null;persist();return finish()}if(EX.slot!==-3)saveRun();
+ const n=EX.qs.length,tag=q.vocab?"🧠 Vocabulaire":"";
+ $("app").innerHTML=`<div class="card"><div class="row"><span class="tag">${ICO[EX.type]} ${LBL[EX.type]}</span><button id="quit">✕ Quitter</button></div><p class="q">${esc(EX.title)}</p><div class="bar"><i style="width:${EX.i/n*100}%"></i></div>${EX.passage?`<div class="row"><button class="p" id="snd">🔊 Réécouter</button><span class="mut">${tag}</span></div><details><summary class="mut">Voir le texte (après avoir répondu)</summary><div class="passage">${esc(EX.passage)}</div></details>`:`<div class="row"><span class="mut">${tag}</span><span class="mut">Question ${EX.i+1}/${n}</span></div>`}<div id="qa"></div><div id="fb"></div></div>`;
+ $("quit").onclick=()=>{stopAll();EX=null;view="home";show()};
+ if(EX.passage)$("snd").onclick=()=>say(EX.passage.replace(/^[AB]:\s*/gm,""));
+ if(EX.type==="listen"&&EX.i===0&&EX.passage)say(EX.passage.replace(/^[AB]:\s*/gm,""));
+ const qa=$("qa");
+ if(q.k==="chat")drawChat(q,qa);
+ else if(q.k==="mc")drawMc2(q,qa);else if(q.k==="build")drawBuild4(q,qa);else if(q.k==="speak")drawSpeak(q,qa);else drawWrite(q,qa);
+}
+function grade(ok,right,why,mine,showRight){
+ const q=EX.qs[EX.i];EX.res.push({ok:!!ok,v:!!q.vocab});srsTouch(q,!!ok);EX.combo=ok?(EX.combo||0)+1:0;EX.best=Math.max(EX.best||0,EX.combo);
+ if(!ok){S.miss.push((q.q||q.fr||q.en||q.p||"").slice(0,120));S.miss=S.miss.slice(-8);carnetAdd(q.q||q.fr||q.en||q.p||"",q.k==="mc"?q.o[q.a]:(Array.isArray(q.en)?q.en[0]:q.en),q.why);}
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:"✗ Pas tout à fait"}</b>${right&&(!ok||showRight)?`<div>Réponse : <i>${esc(right)}</i></div>`:""}${!ok&&mine?`<div class="mut">Ta réponse : ${esc(mine)}</div>`:""}${why?`<p style="margin:8px 0 0">${esc(why)}</p>`:""}</div><div class="row"><span></span><button class="p" id="nx">Suivant →</button></div>`;
+ $("nx").onclick=()=>{EX.i++;playQ()};$("fb").scrollIntoView({behavior:"smooth",block:"center"});speakTarget(q);
+}
+function drawMc(q,qa){
+ qa.innerHTML=`<p class="q2">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+ qa.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  qa.querySelectorAll(".opts button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("on")});
+  if(i!==q.a)b.classList.add("bad");
+  grade(i===q.a,q.o[q.a],q.why,i!==q.a?q.o[i]:"",false)});
+}
+function drawBuild(q,qa){
+ const words=q.en[0].split(" ").concat(q.x||[]).sort(()=>Math.random()-.5);
+ let sel=[];
+ qa.innerHTML=`<p class="mut" style="margin:0">Traduis en anglais :</p><p class="q2">${esc(q.fr)}</p><div class="zone" id="zone"></div><div class="tiles" id="tiles"></div><div class="row"><button id="clr">Effacer</button><button class="p" id="chk" disabled>Vérifier</button></div>`;
+ const draw=()=>{
+  $("zone").innerHTML=sel.map((k,i)=>`<button class="on" data-z="${i}">${esc(words[k])}</button>`).join("");
+  $("tiles").innerHTML=words.map((w,k)=>sel.includes(k)?"":`<button data-k="${k}">${esc(w)}</button>`).join("");
+  $("chk").disabled=!sel.length;
+  $("zone").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.z,1);draw()});
+  $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.k);draw()});
+ };
+ draw();
+ $("clr").onclick=()=>{sel=[];draw()};
+ $("chk").onclick=()=>{
+  const u=sel.map(k=>words[k]).join(" ");
+  const ok=q.en.some(x=>norm(x)===norm(u));
+  $("chk").disabled=true;$("clr").disabled=true;
+  $("zone").querySelectorAll("button").forEach(b=>b.disabled=true);
+  $("tiles").innerHTML="";
+  grade(ok,q.en[0],q.why,u,false)};
+}
+function drawSpeak(q,qa){
+ const mic=!!DICT;let answered=false;
+ qa.innerHTML=`<p class="mut" style="margin:0">Lis cette phrase à voix haute :</p><p class="q2">${esc(q.en)}</p><p class="mut">${esc(q.fr)}</p><div class="row"><button id="snd2">🔊 Écouter le modèle</button>${mic?'<button class="p" id="mic">🎤 Parler</button>':""}</div>${mic?'<div id="live" class="mut"></div>':'<p class="mut">Le micro n’est pas disponible dans ce navigateur : tape la phrase telle que tu la dirais.</p><textarea id="ta" placeholder="Tape ta phrase…"></textarea><div class="row"><span></span><button class="p" id="chk2">Vérifier</button></div>'}`;
+ $("snd2").onclick=()=>say(q.en,null,0.95);
+ if(EX.type==="shadow"){$("snd2").insertAdjacentHTML("afterend",'<button id="slow">🐢 Lent</button><button id="fast">🐇 Rapide</button>');$("slow").onclick=()=>say(q.en,null,0.7);$("fast").onclick=()=>say(q.en,null,1.25);say(q.en,null,0.8)}
+ const judge=heard=>{
+  if(answered)return;answered=true;
+  const r=match(q.en,heard||""),miss=r.missing.length?"Mots non entendus : "+r.missing.join(", ")+". ":"";
+  if($("mic"))$("mic").disabled=true;
+  if($("chk2"))$("chk2").disabled=true;
+  grade(r.ratio>=0.8,q.en,miss+q.why,heard||"(rien entendu)",false)};
+ if(mic)$("mic").onclick=async()=>{
+  if(answered)return;
+  if(dictRec){stopListen(false);return}
+  $("mic").textContent="⏹ Arrêter";
+  try{const t=await listen();$("mic").textContent="🎤 Parler";
+   if(!t){$("live").textContent="Je n’ai rien entendu, réessaie.";return}
+   judge(t)}catch(e){$("mic").textContent="🎤 Parler";$("live").textContent="Le micro n’a pas répondu, réessaie."}};
+ else $("chk2").onclick=()=>judge($("ta").value.trim());
+}
+function drawWrite(q,qa){
+ qa.innerHTML=`<p class="q2">${esc(q.p)}</p><textarea id="ta" placeholder="Write in English…"></textarea><div class="row"><button id="skip">Passer</button><button class="p" id="go">Corriger</button></div>`;
+ $("skip").onclick=()=>{EX.res.push({ok:false,v:false});EX.i++;playQ()};
+ $("go").onclick=async()=>{
+  const txt=$("ta").value.trim();if(!txt)return;
+  ["go","skip","ta"].forEach(id=>$(id).disabled=true);
+  $("fb").innerHTML=`<p class="mut">Je relis ton texte…</p>`;
+  try{
+   if(!sampleFn)throw new Error("no sample");
+   const r=await sampleFn(`Tu es un professeur d’anglais bienveillant. Élève francophone B1/B2. Consigne : « ${q.p} »\nTexte de l’élève : """${txt}"""\nRéponds UNIQUEMENT par un JSON : {"ok":true si le texte est correct et naturel (variantes de style tolérées),"corrected":"version corrigée en anglais","why":"explication en français des fautes en 2 à 4 phrases courtes, avec la règle ; si aucune faute, félicite et propose une variante plus naturelle"}`,{cache:false,modelTier:"quick"});
+   const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+   grade(!!j.ok,j.corrected||"",j.why||"",txt,true);
+  }catch(e){
+   $("fb").innerHTML=`<p class="mut">La correction n’a pas pu se faire pour l’instant. Tu peux réessayer ou passer.</p>`;
+   ["go","skip","ta"].forEach(id=>$(id).disabled=false);
+  }};
+}
+function fixesHtml(f){
+ return f.length?`<div class="fb ko"><b>✏️ Corrections</b>${f.map(x=>`<div style="margin-top:6px">« ${esc(x.wrong)} » → <b>${esc(x.right)}</b><div class="mut">${esc(x.why||"")}</div></div>`).join("")}</div>`:`<div class="fb ok"><b>✓ Parfait, aucune faute dans ce message !</b></div>`;
+}
+function drawChat(q,qa){
+ const isLast=EX.i===EX.qs.length-1;
+ qa.innerHTML=`<div class="chat" id="chat">${EX.chat.map(m=>`<div class="bub ${m.who}">${esc(m.t)}</div>`).join("")}</div>`+(EX.sent?"":`<textarea id="ta" placeholder="Réponds en anglais…"></textarea><div class="row"><span class="mut">Tes fautes seront corrigées après l’envoi</span><button class="p" id="send">Envoyer</button></div>`);
+ $("chat").scrollTop=1e6;
+ if(EX.sent){
+  $("fb").innerHTML=fixesHtml(EX.lastFixes)+`<div class="row"><span></span><button class="p" id="nx">${isLast?"Terminer la discussion":"Message suivant →"}</button></div>`;
+  $("nx").onclick=()=>{EX.sent=false;EX.i++;playQ()};
+  return;
+ }
+ $("send").onclick=()=>sendChat();
+}
+function buildPrompt(T,txt){
+ const recent=T.msgs.slice(-14).map(m=>(m.who==="ai"?"Asta : ":"Élève : ")+m.t).join("\n");
+ return `Tu incarnes Asta dans une conversation en anglais avec un élève francophone qui apprend l’anglais pour vivre et travailler dans un pays anglophone.
+Personnage : ${ASTA_PERSONA}
+Thème : ${TOPICS[T.topic]}. ${TOPIC_HINT[T.topic]}
+Ce que tu sais déjà de l’élève (à retenir et utiliser naturellement) : ${JSON.stringify(T.facts)}
+Conversation récente :
+${recent}
+Dernier message de l’élève : "${txt}"
+Tâches :
+1. Réponds en tant qu’Asta en anglais simple : 2 à 4 phrases, chaleureuses, avec une réaction, une information juste sur le thème et une question pour relancer. Ta réponse sera lue à voix haute : pas de listes, pas de symboles.
+2. Corrige les fautes du DERNIER message de l’élève (grammaire, connecteurs, prépositions, vocabulaire) : passage fautif exact, correction, explication courte en français. Liste vide si aucune faute.
+3. Retiens les faits donnés par l’élève dans ce message (prénom, pays, métier, projets, goûts, expériences), en français, en liste courte. Liste vide sinon.
+4. Dans "note", résume en une phrase en français la connaissance importante de ta réplique (ex. « Le saviez-vous : … »), sinon chaîne vide.
+Réponds UNIQUEMENT par JSON : {"reply":"...","fixes":[{"wrong":"...","right":"...","why":"..."}],"facts":["..."],"note":"..."}`}
+async function askAsta(txt){
+ const T=S.talk;
+ const r=await sampleFn(buildPrompt(T,txt),{cache:false,modelTier:"quick"});
+ const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+ const fixes=(Array.isArray(j.fixes)?j.fixes:[]).filter(f=>f&&f.wrong&&f.right).slice(0,4);
+ const facts=(Array.isArray(j.facts)?j.facts:[]).filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim().slice(0,160));
+ T.facts=T.facts.concat(facts).slice(-40);
+ T.msgs.push({who:"me",t:txt,fixes});fixes.forEach(f=>carnetAdd(f.wrong,f.right,f.why));
+ T.msgs.push({who:"ai",t:String(j.reply||"…"),note:typeof j.note==="string"?j.note:""});
+ T.msgs=T.msgs.slice(-80);
+ if(fixes.length){S.miss.push(String(fixes[0].wrong).slice(0,120));S.miss=S.miss.slice(-8)}
+ S.xp+=3;S.lvl=Math.min(100,Math.round((S.lvl+(fixes.length?0.1:0.3))*10)/10);
+ persist();
+ return String(j.reply||"…");
+}
+async function sendChat(){
+ const txt=$("ta").value.trim();if(!txt)return;
+ $("send").disabled=true;$("ta").disabled=true;
+ $("fb").innerHTML=`<p class="mut">Ton correcteur et ton interlocuteur te répondent…</p>`;
+ const hist=EX.chat.map(m=>(m.who==="ai"?"Personnage : ":"Élève : ")+m.t).join("\n");
+ const prompt=`Tu joues un personnage dans une conversation en anglais.
+Scène : ${EX.scene}
+Ton personnage : ${EX.persona}
+Conversation jusqu’ici :
+${hist}
+Dernier message de l’élève (tour ${EX.i+1}/${EX.qs.length}) : "${txt}"
+Tâche 1 : réponds comme le personnage, en anglais naturel, en 1 à 3 phrases courtes, en relançant la conversation avec une question ouverte (sauf au dernier tour, où tu conclus gentiment).
+Tâche 2 : relève les fautes du DERNIER message de l’élève. Pour chaque faute, donne le passage fautif exact, la correction et une explication courte en français.
+Réponds UNIQUEMENT par JSON : {"reply":"...","fixes":[{"wrong":"...","right":"...","why":"..."}]} ; fixes vaut [] si aucune faute.`;
+ try{
+  if(!sampleFn)throw new Error("no sample");
+  const r=await sampleFn(prompt,{cache:false,modelTier:"quick"});
+  const j=JSON.parse(r.text.match(/\{[\s\S]*\}/)[0]);
+  const fixes=Array.isArray(j.fixes)?j.fixes.filter(f=>f&&f.wrong&&f.right).slice(0,4):[];
+  EX.chat.push({who:"me",t:txt});
+  EX.chat.push({who:"ai",t:String(j.reply||"…")});
+  EX.res.push({ok:fixes.length===0,v:false});
+  if(fixes.length){S.miss.push(String(fixes[0].wrong).slice(0,120));S.miss=S.miss.slice(-8)}
+  EX.lastFixes=fixes;EX.sent=true;fixes.forEach(f=>carnetAdd(f.wrong,f.right,f.why));
+  playQ();
+ }catch(e){
+  $("fb").innerHTML=`<p class="mut">La réponse n’a pas pu arriver. Réessaie.</p>`;
+  $("send").disabled=false;$("ta").disabled=false;
+ }
+}
+function finish(){
+ if(EX.slot===-2)return finishTest();
+ if(EX.slot===-3)return finishReview();
+ const c=EX.c,slot=EX.slot;
+ const main=EX.res.filter(r=>!r.v),voc=EX.res.filter(r=>r.v);
+ const ok=main.filter(r=>r.ok).length,n=main.length||1,f=ok/n;
+ const vok=voc.filter(r=>r.ok).length;
+ S.voc.ok+=vok;S.voc.n+=voc.length;
+ if(slot>=0){S.ch[c]=S.ch[c]||{};S.ch[c][slot]=f}
+ const gainLvl=f*2+(voc.length?vok/voc.length*0.5:0)+(slot<0?0.5:0);
+ S.lvl=Math.min(100,Math.round((S.lvl+gainLvl)*10)/10);
+ const gain=Math.round((ok*10+vok*3+(f===1?20:0)+(slot<0?5:0))*(1+Math.min(EX.best||0,10)/10));
+ S.xp+=gain;S.n++;S.cnt=S.cnt||{};S.cnt[EX.type]=(S.cnt[EX.type]||0)+1;S.bestEver=Math.max(S.bestEver||0,EX.best||0);S.days[today()]=(S.days[today()]||0)+1;
+ S.hist.push(EX.title);S.hist=S.hist.slice(-60);
+ persist();
+ const due=slot>=0&&testDue(c);
+ const nxt=nextSlot(c,slot);
+ const dayMsg=S.days[today()]===GOAL?`<p>🔥 Objectif du jour atteint ! Série : ${streak()} jour${streak()>1?"s":""}</p>`:"";
+ let nextBtn;
+ if(due)nextBtn=`<button class="p" id="nxt">🏁 Bilan de niveau →</button>`;
+ else if(nxt)nextBtn=`<button class="p" id="nxt">Mission suivante →</button>`;
+ else nextBtn=`<button class="p" id="nxt">← Parcours</button>`;
+ $("app").innerHTML=`<div class="card"><p class="tag">Mission terminée</p><p class="q">${f===1?"Score parfait 🏆":f>=0.5?"Bien joué 👏":"Ça progresse 💪"}</p><p><b>${ok}/${n}</b> bonnes réponses${voc.length?` · vocabulaire ${vok}/${voc.length}`:""} · +${gain} XP${(EX.best||0)>=3?` · meilleure série ${EX.best} 🔥`:""}</p>${levelBar()}${dayMsg}<div class="row"><button id="back">Retour au parcours</button>${nextBtn}</div></div>`;
+ clearTimeout(window._auto);$("back").onclick=()=>{clearTimeout(window._auto);EX=null;view="home";show()};
+ if(nxt&&!due)window._auto=setTimeout(()=>{if($("nxt"))$("nxt").click()},1800);
+ $("nxt").onclick=()=>{clearTimeout(window._auto);EX=null;
+  if(due)startEx(c,-2);
+  else if(nxt)startEx(nxt[0],nxt[1]);
+  else{view="home";show()}};
+}
+function finishTest(){
+ const c=EX.c;const r=EX.res.filter(x=>!x.v);
+ const ok=r.filter(x=>x.ok).length,n=r.length||1,acc=ok/n;
+ const had=Object.keys(S.tests).length>0;
+ S.lvl=Math.round(had?(S.lvl+acc*100)/2:acc*100);
+ S.tests[c]={acc:Math.round(acc*100),lvl:S.lvl,at:today()};
+ persist();EX=null;
+ $("app").innerHTML=`<div class="card"><p class="tag">Combat de bilan · ${acc>=0.7?"Boss vaincu ⚔️":"Le boss résiste 🛡️"}</p><p class="q">Ton score : ${ok}/${n}</p>${levelBar()}<p class="mut">${S.lvl>=100?"Objectif atteint, bravo !":"Il te reste "+(100-S.lvl)+" points pour atteindre B2. Les prochaines missions les rapprochent."}</p><div class="row"><span></span><button class="p" id="nxt">Continuer →</button></div></div>`;
+ $("nxt").onclick=()=>{view="home";show()};
+}
+function show(){
+ pills();
+ $("t1").className=(view==="home"||view==="ex")?"on":"";$("t2").className=view==="prog"?"on":"";$("t3").className=view==="talk"?"on":"";
+ if(view==="prog")return progress();
+ if(view==="talk")return talk();
+ if(view==="ex")return;
+ parcours();
+}
+function parcours(){
+ const nodes=[];
+ for(let c=0;c<10;c++){for(let s=0;s<10;s++)nodes.push({k:"m",c,s});if(c%3===2)nodes.push({k:"b",c})}
+ let curIdx=-1;
+ nodes.forEach((n,i)=>{n.done=n.k==="m"?((S.ch[n.c]||{})[n.s]!==undefined):!!S.tests[n.c];if(curIdx<0&&!n.done)curIdx=i});
+ const cur=nodes[curIdx];
+ const doneTotal=nodes.filter(n=>n.k==="m"&&n.done).length;
+ const amp=[0,-55,-80,-55,0,55,80,55];
+ const html=nodes.map((n,i)=>{const x=amp[i%8];const st=n.done?"done":i===curIdx?"cur":"lock";const ico=n.k==="b"?"🏁":ICO[typeAt(n.c,n.s)];const label=n.k==="b"?"Bilan":(n.c*10+n.s+1);return `<div class="node-wrap" style="transform:translateX(${x}px)"><button class="node ${st}${n.k==="b"?" bilan":""}" data-i="${i}" ${st==="lock"?"disabled":""}>${ico}</button><div class="nlabel">${label}</div></div>`}).join("");
+ const dueN=srsDue().length;
+ let head="🏆 Parcours terminé !";
+ if(cur)head=cur.k==="b"?"🏁 "+STORY[cur.c]+" · bilan":`${ICO[typeAt(cur.c,cur.s)]} ${LBL[typeAt(cur.c,cur.s)]}`;
+ $("app").innerHTML=`<div class="card hero"><div class="mascot">${astaSVG(S.look||0,56)}</div><div><p class="tag">${rankName()} · ${S.xp%100}/100 XP</p><p class="q">${head}</p><p class="mut" style="margin:0">${doneTotal}/100 missions réussies</p></div></div>${levelBar()}<div class="path">${html}</div>${dueN?`<button class="p bonus" id="rev">🔁 Révisions du jour (${dueN})</button>`:""}<button id="bonus" class="bonus">🎲 Mission bonus</button>`;
+ $("app").querySelectorAll("button.node").forEach(b=>b.onclick=()=>{const n=nodes[+b.dataset.i];if(!n||n.done||+b.dataset.i!==curIdx)return;n.k==="b"?startEx(n.c,-2):startEx(n.c,n.s)});
+ $("bonus").onclick=()=>startEx(cur?cur.c:0,-1);
+ if($("rev"))$("rev").onclick=startReview;
+}
+LBL.review="Révisions";ICO.review="🔁";
+const INTV=[0,1,3,7,14,30];
+function srsDue(){return (S.srs||[]).filter(x=>x.due<=today()).sort((a,b)=>a.due<b.due?-1:1).slice(0,10)}
+function srsTouch(q,ok){
+ if(!q||(q.k!=="mc"&&q.k!=="build"))return;
+ S.srs=S.srs||[];
+ const key=JSON.stringify([q.k,q.q||q.fr||"",q.o||q.en||""]);
+ let it=S.srs.find(x=>x.key===key);
+ if(!it){const copy=Object.assign({},q);delete copy.vocab;it={key,q:copy,box:0,due:today()};S.srs.push(it)}
+ it.box=ok?Math.min(5,it.box+1):0;
+ it.due=ds(-INTV[it.box]);
+ if(S.srs.length>400){S.srs.sort((a,b)=>b.box-a.box);S.srs=S.srs.slice(0,400)}
+}
+function startReview(){
+ const due=srsDue();if(!due.length)return;
+ stopAll();view="ex";
+ EX={c:0,slot:-3,type:"review",title:"Révisions du jour",passage:"",qs:due.map(x=>Object.assign({},x.q)),i:0,res:[],sent:false,lastFixes:[],chat:[],persona:"",scene:""};
+ playQ();
+}
+function finishReview(){
+ const ok=EX.res.filter(r=>r.ok).length,n=EX.res.length||1;
+ S.xp+=ok*5;S.n++;S.days[today()]=(S.days[today()]||0)+1;persist();
+ EX=null;
+ $("app").innerHTML=`<div class="card hero"><div class="mascot">🔁</div><div><p class="tag">Révisions terminées</p><p class="q">${ok}/${n} rappelés</p><p class="mut" style="margin:0">Les mots oubliés reviendront demain, les acquis plus tard.</p></div></div><button class="p" id="back" style="width:100%">Retour au parcours</button>`;
+ $("back").onclick=()=>{view="home";show()};
+}
+LBL.listen="Écoute active";ICO.listen="👂";LBL.shadow="Shadowing";ICO.shadow="🗣️";KIND.listen="mc";KIND.shadow="speak";
+SPEC.listen='Un court texte "passage" de 60 à 100 mots lu à voix haute (récit, annonce, message vocal ou conversation entre deux personnes, sans étiquettes de répliques), puis exactement 3 questions au format {"k":"mc","q":"question en anglais","o":["4 options"],"a":index,"why":"explication en français"}. Les questions portent sur le sens global, un détail et l’intention du locuteur.';
+SPEC.shadow='Exactement 4 questions au format {"k":"speak","en":"phrase anglaise naturelle de 6 à 14 mots, avec des liaisons et un rythme utiles à imiter","fr":"traduction","why":"conseil précis sur le rythme, l’accent de phrase ou la liaison, en français"}.';
+FB.listen=[{title:"Message vocal de Mark",passage:"Hi Sarah, it's Mark from the office. Just a quick reminder: the team lunch has moved to Thursday because the director is travelling on Wednesday. Could you let Tom know? He is bringing the cake. Thanks, see you there!",qs:[
+{k:"mc",q:"Why was the lunch moved?",o:["The restaurant is closed","The director is travelling","Tom is ill","It is a holiday"],a:1,why:"Le message dit que le directeur voyage mercredi."},
+{k:"mc",q:"What is Sarah asked to do?",o:["Bring a cake","Tell Tom about the change","Book a table","Call the director"],a:1,why:"« Could you let Tom know? » : elle doit prévenir Tom."},
+{k:"mc",q:"What is Tom doing?",o:["Cooking","Bringing the cake","Travelling","Cancelling the lunch"],a:1,why:"« He is bringing the cake. »"}]}];
+FB.shadow=[{title:"Rythme et liaisons",qs:[
+{k:"speak",en:"I'd love to grab a coffee after work.",fr:"J’adorerais prendre un café après le travail.",why:"Dans « I’d love », le d est à peine audible. « Grab a coffee » s’enchaîne : grab-a-coffee."},
+{k:"speak",en:"Do you fancy going out this weekend?",fr:"Ça te dirait de sortir ce week-end ?",why:"« Fancy » se prononce presque comme « fancy » sans le second y : c’est la mélodie montante qui compte."},
+{k:"speak",en:"Sorry, I didn't catch that. Could you say it again?",fr:"Désolé, je n’ai pas compris. Tu peux répéter ?",why:"Accent de phrase sur « catch » et « again » : ce sont les mots qui portent le sens."}]}];
+function vocabTier(){return S.lvl<35?"les mots les plus fréquents de l’anglais courant":S.lvl<70?"les mots et collocations de fréquence intermédiaire (ex. to figure out, to get along with)":"expressions idiomatiques et vocabulaire du travail, de l’amitié et de l’actualité"}
+const STORY=["Le village natal","La route de la ville","Les marchés du port","La forêt aux portes de la capitale","L’académie","Les montagnes de l’est","La cité des examens","La rivière des voyageurs","La grande place","Le sommet du monde"];
+const LOOKS=[{t:"Trèfle classique",e:"🍀",xp:0},{t:"Bandeau doré",e:"🥇",xp:150},{t:"Cape rouge",e:"🦸",xp:400},{t:"Trèfle d’or",e:"☘️",xp:800}];
+const SKILLS=[{t:"Me présenter en entretien",k:"chat",n:1},{t:"Parler de mes projets",k:"chat",n:3},{t:"Comprendre un message vocal",k:"listen",n:2},{t:"Lire un article court",k:"read",n:2},{t:"Prononcer avec le bon rythme",k:"shadow",n:3},{t:"Écrire un e-mail professionnel",k:"write",n:2},{t:"Relier mes idées (connecteurs)",k:"connect",n:3},{t:"Repérer mes fautes",k:"fix",n:2},{t:"Compléter une conversation",k:"dialogue",n:1},{t:"Mémoriser 50 mots",v:50}];
+const BADGES=[{t:"Premier pas",d:"Termine ta première mission",ok:()=>S.n>=1},{t:"Régulier",d:"Série de 7 jours",ok:()=>streak()>=7},{t:"Bilan vaincu",d:"Réussis un bilan à 70 % ou plus",ok:()=>Object.values(S.tests).some(t=>t.acc>=70)},{t:"Sans faute",d:"Une mission parfaite",ok:()=>Object.values(S.ch||{}).some(d=>Object.values(d).some(v=>v===1))},{t:"En feu",d:"5 bonnes réponses d’affilée",ok:()=>(S.bestEver||0)>=5},{t:"Bavard",d:"Envoie 10 messages à Asta",ok:()=>S.talk.msgs.filter(m=>m.who==="me").length>=10},{t:"Centenaire",d:"100 missions réussies",ok:()=>S.n>=100}];
+LBL.listen="Écoute active";ICO.listen="👂";LBL.shadow="Shadowing";ICO.shadow="🗣️";KIND.listen="mc";KIND.shadow="speak";
+function carnetAdd(src,right,why){
+ if(!src)return;S.carnet=S.carnet||[];
+ const key=String(src).slice(0,120);
+ let it=S.carnet.find(x=>x.src===key);
+ if(!it){it={src:key,right:"",why:"",n:0};S.carnet.push(it)}
+ it.n++;it.right=String(right||it.right||"").slice(0,160);it.why=String(why||it.why||"").slice(0,300);
+ S.carnet=S.carnet.sort((a,b)=>b.n-a.n).slice(0,60);
+}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+let gT=null;
+function coin(){
+ S.cnt=S.cnt||{};S.carnet=S.carnet||[];
+ const look=S.look||0;
+ const skills=SKILLS.map(s=>{const ok=s.v?S.voc.n>=s.v:(S.cnt[s.k]||0)>=s.n;return `<div class="row"><span>${ok?"✅":"🔒"} ${esc(s.t)}</span></div>`}).join("");
+ const badges=BADGES.map(b=>`<div class="badge ${b.ok()?"got":""}"><b>${b.ok()?"🏅":"🔒"} ${esc(b.t)}</b><br><span class="mut">${esc(b.d)}</span></div>`).join("");
+ const last7=[0,1,2,3,4,5,6].reduce((a,i)=>a+(S.days[ago(i)]||0),0);
+ const carnet=S.carnet.length?S.carnet.slice(0,12).map(x=>`<div class="fixline2"><b>« ${esc(x.src)} »</b> → ${esc(x.right)} <span class="mut">×${x.n}</span><br><span class="mut">${esc(x.why)}</span></div>`).join(""):`<p class="mut">Aucune erreur enregistrée pour l’instant.</p>`;
+ const looks=LOOKS.map((l,i)=>{const ok=S.xp>=l.xp;return `<button data-l="${i}" class="${look===i?"on":""}" ${ok?"":"disabled"}>${l.e} ${esc(l.t)}${ok?"":" · "+l.xp+" XP"}</button>`}).join("");
+ $("app").innerHTML=`<div class="card"><p class="tag">📖 Carnet d’erreurs</p>${carnet}</div><div class="card"><p class="tag">✅ Je peux…</p>${skills}</div><div class="card"><p class="tag">🎯 Défi de la semaine</p><p>${last7} / 10 missions cette semaine</p><div class="bar"><i style="width:${Math.min(100,last7*10)}%"></i></div><p class="mut" style="margin:0">Le bilan de fin de semaine, ce sont tes révisions du jour : elles reprennent exactement tes erreurs.</p></div><div class="card"><p class="tag">🏅 Badges</p><div class="badges">${badges}</div></div><div class="card"><p class="tag">🎮 Jeux</p><button id="gotog" class="p" style="width:100%">Ouvrir la page Jeux →</button></div><div class="card"><p class="tag">🎨 Look d’Asta (${S.xp} XP)</p><div class="looks">${looks}</div><p class="mut">Ajoute ta propre image d’Asta (celle que tu possèdes) : elle reste sur ton appareil.</p><input type="file" accept="image/*" id="astaFile"></div><div class="row"><span></span><button id="clc">Effacer le carnet</button></div>`;
+ $("gotog").onclick=()=>{view="games";show()};
+ $("clc").onclick=()=>{S.carnet=[];persist();coin()};
+ const af=$("astaFile");if(af)af.onchange=()=>{const file=af.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);try{localStorage.setItem("astaImg",c.toDataURL("image/jpeg",0.85))}catch(e){}coin()};img.src=URL.createObjectURL(file)};
+ $("app").querySelectorAll("button[data-l]").forEach(b=>b.onclick=()=>{S.look=+b.dataset.l;persist();coin()});
+}
+function gameMatch(){
+ clearInterval(gT);
+ const pairs=FB_VOC.map(v=>({en:v.q.match(/«\s*(.+?)\s*»/)[1],fr:v.o[v.a]}));
+ const L=shuffle(pairs.map((p,i)=>i)),R=shuffle(pairs.map((p,i)=>i));
+ let selL=-1;const found=new Set();const t0=Date.now();
+ const draw=()=>{
+  $("game").innerHTML=`<p class="mut">Touche un mot anglais, puis sa traduction. <b id="timer">0 s</b></p><div class="pairs"><div>${L.map((pi,i)=>`<button data-l="${i}" ${found.has(pi)?"disabled class=\"on\"":selL===i?"class=\"p\"":""}>${esc(pairs[pi].en)}</button>`).join("")}</div><div>${R.map((pi,i)=>`<button data-r="${i}" ${found.has(pi)?"disabled class=\"on\"":""}>${esc(pairs[pi].fr)}</button>`).join("")}</div></div>`;
+  $("game").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{selL=+b.dataset.l;draw()});
+  $("game").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+   if(selL<0)return;const pl=L[selL],pr=R[+b.dataset.r];
+   if(pl!==pr){b.classList.add("bad");setTimeout(()=>{selL=-1;draw()},350);return}
+   found.add(pl);selL=-1;
+   if(found.size===pairs.length){clearInterval(gT);const s=Math.round((Date.now()-t0)/1000);S.best=S.best||{};if(!S.best.match||s<S.best.match)S.best.match=s;persist();$("game").innerHTML+=`<div class="fb ok"><b>🏆 Terminé en ${s} s</b>Meilleur temps : ${S.best.match} s</div>`;return}
+   draw();
+  });
+ };
+ draw();
+ gT=setInterval(()=>{const el=$("timer");if(!el){clearInterval(gT);return}el.textContent=Math.round((Date.now()-t0)/1000)+" s"},500);
+}
+function gameCards(){
+ clearInterval(gT);
+ const deck=shuffle(FB_VOC.map(v=>({w:v.q.match(/«\s*(.+?)\s*»/)[1],fr:v.o[v.a],why:v.why})));
+ let idx=0,flipped=false,known=0;
+ const draw=()=>{
+  if(idx>=deck.length){$("game").innerHTML=`<div class="fb ok"><b>${known}/${deck.length} sus ✅</b></div><button id="again" class="p">Rejouer</button>`;$("again").onclick=gameCards;return}
+  const c=deck[idx];
+  $("game").innerHTML=`<div class="flash" id="card">${flipped?`<b>${esc(c.fr)}</b><div class="mut">${esc(c.why)}</div>`:`<b>${esc(c.w)}</b><div class="mut">Touche pour voir la traduction</div>`}</div><div class="row"><button id="rev">🔁 À revoir</button><button id="ok" class="p">✅ Je savais</button></div>`;
+  $("card").onclick=()=>{if(!flipped){flipped=true;say(c.w,null,0.9);draw()}};
+  $("rev").onclick=()=>{idx++;flipped=false;draw()};
+  $("ok").onclick=()=>{known++;idx++;flipped=false;draw()};
+ };
+ draw();
+}
+$("t4")||document.querySelector(".tabs").insertAdjacentHTML("beforeend",'<button id="t4">🎒<br>Coin</button>');
+$("t4").onclick=()=>{stopAll();EX=null;view="coin";show()};
+const _origShow=show;
+show=function(){
+ if(view==="coin"){pills();["t1","t2","t3"].forEach(i=>$(i).className="");$("t4").className="on";return coin()}
+ if($("t4"))$("t4").className="";
+ return _origShow();
+};
+const GRAW=`deadline|date limite|The deadline for the report is Friday.
+colleague|collègue|My colleague helped me with the presentation.
+to hire|embaucher|They plan to hire two new engineers.
+salary|salaire|The salary is higher than I expected.
+to apply for|postuler à|I want to apply for this position.
+interview|entretien|The interview lasted forty minutes.
+experience|expérience|She has five years of experience in sales.
+to attend|assister à|Everyone must attend the meeting.
+agenda|ordre du jour|Let’s look at the agenda first.
+to follow up|relancer|I will follow up with the client tomorrow.
+to negotiate|négocier|We negotiated a better price.
+promotion|promotion|He got a promotion last year.
+to quit|démissionner|She decided to quit her job.
+overtime|heures supplémentaires|I worked overtime to finish the project.
+contract|contrat|Read the contract before you sign it.
+rent|loyer|The rent includes water and heating.
+landlord|propriétaire|The landlord agreed to fix the heating.
+flat|appartement|We found a flat near the station.
+deposit|caution|They asked for a deposit of two months’ rent.
+lease|bail|The lease lasts for twelve months.
+neighbour|voisin|My neighbour is very friendly.
+to move in|emménager|We move in next Monday.
+furniture|meubles|The furniture came with the flat.
+bill|facture|The electricity bill arrived today.
+appointment|rendez-vous|I have an appointment at the bank at ten.
+bank account|compte bancaire|I need to open a bank account.
+to transfer|virer|Can you transfer the money tomorrow?
+tax|impôt|Taxes are deducted from your salary.
+insurance|assurance|Health insurance is required here.
+passport|passeport|Keep your passport with you at all times.
+visa|visa|The visa is valid for one year.
+to renew|renouveler|I have to renew my driving licence.
+receipt|reçu|Keep the receipt in case you need a refund.
+refund|remboursement|The refund will arrive within a week.
+to complain|se plaindre|He wanted to complain about the noise.
+delay|retard|The train had a delay of twenty minutes.
+to cancel|annuler|They had to cancel the flight.
+ticket|billet|The ticket is non-refundable.
+platform|quai|The train leaves from platform four.
+to book|réserver|I booked a room for two nights.
+luggage|bagages|My luggage was lost at the airport.
+directions|indications|Could you give me directions to the museum?
+to get lost|se perdre|Don’t get lost in the old town.
+crowded|bondé|The city centre is crowded on Saturdays.
+to fancy|avoir envie de|Do you fancy a coffee?
+to catch up|se revoir, rattraper|Let’s catch up over lunch next week.
+to get along with|bien s’entendre avec|I get along with my new flatmates.
+to hang out|traîner ensemble|We hang out at the park on Sundays.
+to bump into|tomber sur|I bumped into an old friend at the market.
+to look forward to|avoir hâte de|I look forward to meeting you.
+to be keen on|être passionné par|Are you keen on hiking?
+mate|pote|He’s a good mate of mine.
+to make plans|faire des projets|Let’s make plans for the summer.
+to cheer up|remonter le moral|Don’t worry, she’ll cheer up soon.
+to turn down|refuser|He turned down the invitation.
+to figure out|comprendre, trouver la solution|I can’t figure out this problem.
+to look after|s’occuper de|Can you look after my cat this weekend?
+to pick up|récupérer, passer prendre|I’ll pick you up at seven.
+to put off|reporter|We had to put off the meeting.
+to run out of|être à court de|We have run out of milk.
+to come up with|trouver (une idée)|She came up with a brilliant solution.
+to carry on|continuer|Carry on with your work, please.
+to set up|mettre en place, créer|They set up a new company in 2020.
+to look into|examiner, se renseigner sur|We’ll look into the problem tomorrow.
+to take over|reprendre (une mission)|She will take over the project next month.
+to be fed up with|en avoir marre de|You must be fed up with this traffic.
+to make up for|compenser|He stayed late to make up for the delay.
+to rely on|compter sur|You can rely on me.
+to point out|faire remarquer|She pointed out a mistake in the report.
+to hold on|patienter|Hold on, I’ll check.
+by the way|au fait|By the way, did you call the bank?
+to be in charge of|être responsable de|Who will be in charge of the budget?
+it depends|ça dépend|Are we going out? Well, it depends on the weather.
+to take part in|participer à|Over fifty people took part in the race.
+to keep track of|suivre, garder un œil sur|I try to keep track of my expenses.
+deal|marché conclu|Okay, it’s a deal!
+to backfire|se retourner contre|The plan backfired completely.
+to break down|tomber en panne|Our car broke down on the motorway.
+on the other hand|d’un autre côté|It’s cheap. On the other hand, it’s small.
+to be worth|valoir la peine|It will be worth the effort.
+to put up with|supporter|I can’t put up with this noise anymore.
+to drop by|passer voir|Feel free to drop by any time.
+to show up|se présenter|He didn’t show up for the interview.
+to sort out|régler|I’ll sort out the paperwork tomorrow.
+to get used to|s’habituer à|You will get used to the cold.
+to deal with|gérer|Can you deal with this customer?
+to fall through|tomber à l’eau|Our plans fell through at the last minute.
+to go over|revoir, examiner|Let’s go over the figures again.
+to bring up|aborder (un sujet)|She will bring up the issue during the meeting.
+to touch base|faire le point|Let’s touch base next week.
+to narrow down|réduire (une liste)|We narrowed the list down to three candidates.
+to cut costs|réduire les coûts|The company is trying to cut costs.
+to outsource|externaliser|They decided to outsource the accounting.
+to bear in mind|garder à l’esprit|Bear in mind that the deadline is close.
+to be likely to|avoir de bonnes chances de|They will be likely to agree.
+to reach out|prendre contact|Feel free to reach out if you have questions.
+to step up|intensifier|We need to step up our efforts.
+to wind down|se détendre|I like to wind down with a book in the evening.
+to pitch in|donner un coup de main|Everyone pitched in to clean the flat.
+to chip in|participer financièrement|We all chipped in to buy the gift.
+to hit it off|bien s’entendre dès le début|We hit it off immediately.
+to make a point|insister sur un point|She made a point of arriving early.
+to stand out|se démarquer|Her portfolio really stands out.
+to fill in|remplir (un formulaire)|Please fill in this form.
+to hand in|rendre (un devoir)|Hand in your report by Friday.
+to sign up|s’inscrire|I signed up for an English course.
+to check in|s’enregistrer|We check in at the hotel at two.
+to check out|quitter l’hôtel|You must check out before noon.
+to pay back|rembourser|I’ll pay you back on Friday.
+to turn up|arriver, se présenter|He finally turned up at midnight.
+to come across|tomber sur (par hasard)|I came across an interesting article.
+to make sense|avoir du sens|Your idea makes sense to me.
+to be up to|avoir envie de, être capable de|Are you up to a long walk today?
+to let someone down|décevoir quelqu’un|I don’t want to let the team down.
+to draw a blank|ne pas se souvenir|My mind drew a blank during the exam.
+to keep up with|suivre le rythme de|It’s hard to keep up with the news.
+to make ends meet|joindre les deux bouts|It’s hard to make ends meet in this city.`;
+const GRAW2=`resume|CV|Please send your resume before Friday.|travail
+cover letter|lettre de motivation|My cover letter explains why I want this job.|travail
+job offer|offre d’emploi|She received a job offer from a start-up.|travail
+probation period|période d’essai|The probation period lasts three months.|travail
+payslip|fiche de paie|Your payslip is available online.|travail
+full-time|à temps plein|I work full-time in a bank.|travail
+part-time|à temps partiel|She works part-time on Mondays.|travail
+to commute|faire la navette|I commute to London every day.|travail
+boss|patron|My boss wants to see us at ten.|travail
+to be made redundant|être licencié (économique)|Hundreds of people were made redundant last year.|travail
+to give notice|donner son préavis|You have to give notice one month in advance.|travail
+team player|bon coéquipier|He is a real team player.|travail
+to take notes|prendre des notes|Please take notes during the call.|travail
+to brainstorm|faire un remue-méninges|Let’s brainstorm some ideas.|travail
+feedback|retour, avis|Thanks for your feedback on the draft.|travail
+to present|présenter|I have to present the results on Monday.|travail
+to delegate|déléguer|A good manager knows how to delegate.|travail
+workload|charge de travail|My workload has increased a lot.|travail
+to work from home|télétravailler|I work from home two days a week.|travail
+networking|réseautage|Networking is important in this industry.|travail
+business trip|déplacement professionnel|He is on a business trip to Berlin.|travail
+skills|compétences|Her communication skills are excellent.|travail
+qualification|diplôme, qualification|You need a relevant qualification for this job.|travail
+to rent|louer|We want to rent a small house.|logement
+to rent out|mettre en location|They rent out their spare room.|logement
+viewing|visite d’un logement|The viewing is scheduled for six.|logement
+tenant|locataire|The tenant pays the rent on the first.|logement
+flatmate|colocataire|My flatmate cooks every Sunday.|logement
+to split the bills|partager les factures|We split the bills equally.|logement
+to furnish|meubler|The flat is fully furnished.|logement
+spacious|spacieux|The living room is very spacious.|logement
+cosy|douillet|The cottage is cosy in winter.|logement
+to refurbish|rénover|They are going to refurbish the kitchen.|logement
+damp|humidité|There is some damp in the bathroom.|logement
+to leak|fuir|The roof is leaking again.|logement
+boiler|chaudière|The boiler broke down last night.|logement
+to repair|réparer|Can you repair the washing machine?|logement
+dishwasher|lave-vaisselle|The dishwasher is full.|logement
+ground floor|rez-de-chaussée|Our flat is on the ground floor.|logement
+top floor|dernier étage|The top floor has a great view.|logement
+to sublet|sous-louer|I want to sublet my room during the summer.|logement
+notice period|préavis|The notice period is one month.|logement
+to fix|réparer, arranger|The landlord will fix the door.|logement
+to lock|fermer à clé|Remember to lock the door.|logement
+to register|s’inscrire|You must register with a doctor.|admin
+GP|médecin généraliste|My GP is very helpful.|admin
+prescription|ordonnance|The prescription is ready at the pharmacy.|admin
+pharmacy|pharmacie|The pharmacy is open until nine.|admin
+social security number|numéro de sécurité sociale|You need a social security number to work.|admin
+tax return|déclaration d’impôts|I filed my tax return online.|admin
+to apply online|faire une demande en ligne|You can apply online.|admin
+proof of address|justificatif de domicile|They asked for proof of address.|admin
+to verify|vérifier|They will verify your identity.|admin
+to submit|soumettre|Submit the form before the deadline.|admin
+application form|formulaire de demande|Fill in the application form in capitals.|admin
+paperwork|paperasse|There is a lot of paperwork.|admin
+certificate|certificat|I need a birth certificate.|admin
+to sign|signer|Please sign here.|admin
+signature|signature|Your signature is required.|admin
+official|officiel|This is an official document.|admin
+to get a refund|être remboursé|I hope to get a refund this month.|admin
+to cover|couvrir (assurance)|Does the policy cover dental care?|admin
+claim|demande d’indemnisation|I made a claim after the accident.|admin
+to set off|partir|We set off at dawn.|voyage
+departure|départ|The departure is at 7 a.m.|voyage
+arrival|arrivée|The arrival time is 3 p.m.|voyage
+one-way ticket|aller simple|I bought a one-way ticket.|voyage
+return ticket|aller-retour|A return ticket costs more.|voyage
+boarding pass|carte d’embarquement|Show your boarding pass at the gate.|voyage
+gate|porte d’embarquement|The gate changed at the last minute.|voyage
+customs|douane|We went through customs quickly.|voyage
+to land|atterrir|The plane will land in ten minutes.|voyage
+jet lag|décalage horaire|I still have jet lag.|voyage
+currency|monnaie|Which currency do they use here?|voyage
+exchange rate|taux de change|The exchange rate is favourable.|voyage
+to tip|laisser un pourboire|Do you tip in restaurants here?|voyage
+hostel|auberge de jeunesse|We stayed in a cheap hostel.|voyage
+accommodation|hébergement|Accommodation is expensive in the city.|voyage
+sightseeing|visite touristique|We went sightseeing all day.|voyage
+to get around|se déplacer|It’s easy to get around by bus.|voyage
+to miss the train|rater le train|We missed the train by two minutes.|voyage
+connection|correspondance|My connection is in Paris.|voyage
+to upgrade|surclasser|They upgraded us to business class.|voyage
+souvenir|souvenir|I bought a souvenir for my mum.|voyage
+guided tour|visite guidée|We took a guided tour of the castle.|voyage
+to head out|partir, sortir|Let’s head out before it gets dark.|voyage
+traffic jam|embouteillage|We were stuck in a traffic jam.|voyage
+to invite|inviter|She invited us to her birthday party.|amis
+to host|accueillir, organiser|We host a dinner every Friday.|amis
+to get together|se retrouver|Let’s get together this weekend.|amis
+to catch a film|aller voir un film|Let’s catch a film tonight.|amis
+pub|pub, bar|We met at the pub after work.|amis
+to have a laugh|rigoler|We had a good laugh about it.|amis
+to be into|aimer, être fan de|I’m really into jazz.|amis
+hobby|passe-temps|What’s your favourite hobby?|amis
+to go for a walk|faire une promenade|Let’s go for a walk by the river.|amis
+to party|faire la fête|They partied all night.|amis
+to get on well|bien s’entendre|We get on well together.|amis
+to make friends|se faire des amis|It’s easy to make friends here.|amis
+to keep in touch|rester en contact|Let’s keep in touch after the course.|amis
+acquaintance|connaissance|He’s just an acquaintance.|amis
+to meet up|se retrouver|Shall we meet up at six?|amis
+to cheer someone on|encourager quelqu’un|Our friends cheered us on at the match.|amis
+to get to know|faire connaissance|I want to get to know my colleagues.|amis
+to be shy|être timide|He is shy at first but very funny.|amis
+to share|partager|We share everything.|amis
+to hang around|traîner|We hung around the square all afternoon.|amis
+to be sociable|être sociable|She is very sociable.|amis
+to open up|se confier|He finally opened up about his job.|amis
+to give someone a ride|déposer quelqu’un en voiture|Can you give me a ride home?|amis
+to be a good listener|savoir écouter|She is a good listener.|amis
+to wake up|se réveiller|I wake up at seven.|quotidien
+to get dressed|s’habiller|I get dressed quickly in the morning.|quotidien
+to do the laundry|faire la lessive|I do the laundry on Sunday.|quotidien
+to go grocery shopping|faire les courses|We go grocery shopping on Saturdays.|quotidien
+to cook|cuisiner|I like to cook for friends.|quotidien
+to clean up|nettoyer|Can you clean up the kitchen?|quotidien
+to tidy up|ranger|Please tidy up your room.|quotidien
+to switch off|éteindre|Switch off the lights when you leave.|quotidien
+to turn on|allumer|Turn on the heating, please.|quotidien
+to run errands|faire des courses diverses|I have to run some errands.|quotidien
+to be busy|être occupé|I’m really busy this week.|quotidien
+to have a day off|avoir un jour de repos|I have a day off on Wednesday.|quotidien
+to take a nap|faire une sieste|I always take a nap after lunch.|quotidien
+to get up|se lever|It’s hard to get up early.|quotidien
+to stay in|rester à la maison|We stayed in because of the rain.|quotidien
+to go out|sortir|Let’s go out tonight.|quotidien
+to save money|économiser|I’m trying to save money this month.|quotidien
+to spend|dépenser|She spends too much on food.|quotidien
+to pay in cash|payer en liquide|Can I pay in cash?|quotidien
+to waste time|perdre du temps|Stop wasting time on your phone.|quotidien
+to recycle|recycler|Please recycle the bottles.|quotidien
+to get a haircut|se faire couper les cheveux|I need to get a haircut.|quotidien
+to go to bed|aller se coucher|I go to bed around eleven.|quotidien
+to feel under the weather|ne pas être en forme|I feel under the weather today.|quotidien
+to catch a cold|attraper un rhume|I caught a cold last week.|quotidien
+inflation|inflation|Inflation has risen sharply this year.|actu
+to rise|augmenter|Prices are rising again.|actu
+unemployment|chômage|Unemployment fell slightly last quarter.|actu
+to vote|voter|Everyone over eighteen can vote.|actu
+election|élection|The election will take place in November.|actu
+government|gouvernement|The government announced new measures.|actu
+climate change|changement climatique|Climate change affects the whole planet.|actu
+renewable energy|énergie renouvelable|Renewable energy is growing fast.|actu
+to reduce|réduire|We need to reduce emissions.|actu
+pollution|pollution|Air pollution is a serious problem in big cities.|actu
+housing crisis|crise du logement|There is a housing crisis in many cities.|actu
+public transport|transports en commun|Public transport is free on weekends here.|actu
+to protest|manifester|Thousands of people protested in the streets.|actu
+strike|grève|There is a strike on the railways tomorrow.|actu
+social media|réseaux sociaux|Social media influences young people a lot.|actu
+artificial intelligence|intelligence artificielle|Artificial intelligence is changing many jobs.|actu
+to invest|investir|They plan to invest in green technology.|actu
+economy|économie|The economy grew by two percent.|actu
+trade|commerce|Trade between the two countries has increased.|actu
+to fight|lutter contre|We must fight against misinformation.|actu
+equality|égalité|Equality at work is a key issue.|actu
+human rights|droits humains|Human rights are protected by law.|actu
+to ban|interdire|The city wants to ban cars from the centre.|actu
+healthcare|système de santé|Healthcare costs keep rising.|actu
+to raise awareness|sensibiliser|The campaign aims to raise awareness.|actu
+border|frontière|The border is about fifty kilometres away.|geo
+coast|côte|We walked along the coast.|geo
+countryside|campagne|I grew up in the countryside.|geo
+mountain range|chaîne de montagnes|The Alps are a famous mountain range.|geo
+river|fleuve, rivière|The Thames flows through London.|geo
+capital|capitale|Ottawa is the capital of Canada.|geo
+population|population|The population of the city has doubled.|geo
+climate|climat|The climate is mild all year round.|geo
+continent|continent|Australia is the smallest continent.|geo
+island|île|We spent a week on a small island.|geo
+desert|désert|The Sahara is the largest hot desert.|geo
+century|siècle|It was built in the nineteenth century.|geo
+empire|empire|The Roman Empire lasted for centuries.|geo
+war|guerre|The war ended in 1945.|geo
+revolution|révolution|The revolution changed the country forever.|geo
+independence|indépendance|The country gained independence in 1960.|geo
+ancient|antique|They visited ancient ruins in Greece.|geo
+heritage|patrimoine|The old town is a UNESCO heritage site.|geo
+to colonise|coloniser|The island was colonised in the 1600s.|geo
+treaty|traité|The treaty was signed in Paris.|geo`;
+const CONNRAW=`I love the city, ___ the rent is very high.|although;therefore;unless;moreover|0|Contraste : although + une phrase complète.
+It was raining, ___ we went for a walk.|despite;although;otherwise;so|1|Although + phrase. Despite demande un nom ou un -ing.
+___ the rain, we went for a walk.|Despite;Although;Unless;So|0|Despite + nom ou -ing : despite the rain.
+Bring a coat, ___ you will be cold.|however;otherwise;whereas;even though|1|Otherwise = sinon : la conséquence négative si tu ne fais pas l’action.
+She was tired; ___, she finished the report.|nevertheless;because;unless;otherwise|0|Nevertheless = pourtant : contraste fort.
+He didn’t study, ___ he passed the exam.|so;although;unless;because|1|Contraste entre l’absence d’effort et le résultat.
+I stayed home ___ I was ill.|because;although;unless;whereas|0|Because + phrase : cause.
+___ it was late, we kept talking.|Because;Although;Unless;So that|1|Although : concession, l’idée ne change pas la suite.
+The office is closed ___ the holiday.|because of;despite;unless;whereas|0|Because of + nom : à cause de.
+The shop was empty; ___, the prices were high.|however;so that;unless;in order to|0|However : contraste, souvent en début de phrase.
+I’ll call you ___ I finish work.|as soon as;unless;otherwise;despite|0|As soon as : dès que, pour un moment précis.
+You can’t enter ___ you have a ticket.|unless;although;whereas;even though|0|Unless = à moins que, équivalent de if not.
+Be quick, ___ we’ll miss the bus.|or;so;because;although|0|Or (ou) : ici, or signifie sinon.
+She works hard ___ she gets promoted.|so that;unless;although;whereas|0|So that + phrase : pour que (intention).
+He learnt French ___ work in Montreal.|in order to;unless;despite;however|0|In order to + verbe : pour (le but).
+We left early ___ avoid the traffic.|in order to;although;despite;unless|0|In order to + verbe : pour éviter.
+The project was late; ___, the team stayed motivated.|nevertheless;so;because of;unless|0|Nevertheless : malgré cela.
+I like jazz. ___, I also enjoy rock.|Moreover;Unless;Although;Despite|0|Moreover : en plus, ajout d’une idée.
+Some people love the city, ___ others prefer the countryside.|whereas;unless;so;because|0|Whereas : oppose deux groupes ou deux situations.
+The train was delayed. ___, we arrived late.|As a result;Unless;Although;Whereas|0|As a result : par conséquence.
+It rained all week; ___, the match was cancelled.|therefore;although;unless;despite|0|Therefore : donc, conséquence logique.
+The price is high. ___, the quality is excellent.|However;Unless;So that;Otherwise|0|However : mais, contraste en début de phrase.
+You must sign the contract ___ you start work.|before;unless;despite;although|0|Before + phrase : avant que.
+She waited ___ the rain stopped.|until;unless;despite;otherwise|0|Until : jusqu’à ce que.
+___ you call me, I will come.|Unless;Although;Despite;However|0|Unless : à moins que (unless you call = if you don’t call).
+I’ll be late ___ the traffic.|because of;although;unless;whereas|0|Because of + nom : à cause de.
+___ he didn’t win, he was happy with his result.|Although;Because;Unless;So that|0|Although : concession, son bonheur ne dépend pas de la victoire.
+He trains every day, ___ he gets stronger.|so;although;unless;despite|0|So : donc, conséquence.
+We can meet on Monday ___ on Tuesday.|or;unless;because;although|0|Or : ou (choix entre deux options).
+Take an umbrella ___ it rains later.|in case;unless;although;despite|0|In case : au cas où.
+I’ve lived here ___ 2019.|since;for;until;during|0|Since + point de départ : depuis 2019.
+I’ve lived here ___ five years.|for;since;until;during|0|For + durée : depuis cinq ans.
+___ she is busy, she always answers my messages.|Even though;Unless;Otherwise;So that|0|Even though : bien que, plus fort que although à l’oral.`;
+const CONN=CONNRAW.trim().split(String.fromCharCode(10));
+const CATS={tous:"Tous",travail:"Travail",logement:"Logement",admin:"Administration",voyage:"Voyage",amis:"Amis & loisirs",quotidien:"Quotidien",actu:"Actu & société",geo:"Géo & histoire",expr:"Expressions"};
+const GBANK=(GRAW+String.fromCharCode(10)+GRAW2).trim().split(String.fromCharCode(10)).map(l=>{const e=l.split("|").map(s=>s.trim());if(e.length<4)e[3]="expr";return e});
+function gSave(k,v,better){S.gbest=S.gbest||{};if(S.gbest[k]==null||better(v,S.gbest[k]))S.gbest[k]=v;S.xp+=gameXP(k,v);persist()}
+function backHub(){clearInterval(gT);view="games";show()}
+function gsamp(n){const pool=(S.gcat&&S.gcat!=="tous")?GBANK.filter(x=>x[3]===S.gcat):GBANK;return shuffle(pool.slice()).slice(0,n)}
+function gamesHub(){
+ const g=S.gbest||{};
+ const card=(id,ico,t,d,b)=>`<button class="card gcard" id="${id}"><span class="gico">${ico}</span><span style="flex:1"><b>${t}</b><br><span class="mut">${d}</span></span><span class="mut">${b}</span></button>`;
+ $("app").innerHTML=`<div class="card hero"><div class="mascot">🎮</div><div><p class="tag">Jeux</p><p class="q">Entraîne-toi sans limite</p><p class="mut" style="margin:0">${GBANK.length} mots et expressions à maîtriser</p></div></div>`+
+ card("g1","🔗","Associer les mots","6 paires, contre la montre",g.match!=null?g.match+" s":"—")+
+ card("g2","🃏","Cartes","Retourne et révise le vocabulaire",g.cards!=null?g.cards+" sus":"—")+
+ card("g3","⚡","Quiz éclair","10 questions, 4 choix",g.quiz!=null?g.quiz+"/10":"—")+
+ card("g4","✏️","Complète la phrase","Trouve le mot manquant",g.cloze!=null?g.cloze+"/10":"—")+
+ card("g5","⏱️","Chrono 60 s","Le maximum de bonnes réponses",g.chrono!=null?g.chrono+" pts":"—");
+ [["g1",gMatch],["g2",gCards],["g3",gQuiz],["g4",gCloze],["g5",gChrono]].forEach(([id,f])=>$(id).onclick=f);
+}
+function gMatch(){
+ clearInterval(gT);
+ const P=gsamp(6),L=shuffle(P.map((p,i)=>i)),R=shuffle(P.map((p,i)=>i));
+ let selL=-1;const found=new Set(),t0=Date.now();
+ const draw=()=>{
+  $("app").innerHTML=`<div class="row"><button id="bk">← Jeux</button><b id="timer">0 s</b></div><p class="mut">Touche un mot anglais, puis sa traduction.</p><div class="pairs"><div>${L.map((pi,i)=>`<button data-l="${i}" ${found.has(pi)?'disabled class="on"':selL===i?'class="p"':""}>${esc(P[pi][0])}</button>`).join("")}</div><div>${R.map((pi,i)=>`<button data-r="${i}" ${found.has(pi)?'disabled class="on"':""}>${esc(P[pi][1])}</button>`).join("")}</div></div>`;
+  $("bk").onclick=backHub;
+  $("app").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{selL=+b.dataset.l;draw()});
+  $("app").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+   if(selL<0)return;const pl=L[selL],pr=R[+b.dataset.r];
+   if(pl!==pr){b.classList.add("bad");setTimeout(()=>{selL=-1;draw()},350);return}
+   found.add(pl);selL=-1;
+   if(found.size===P.length){clearInterval(gT);const s=Math.round((Date.now()-t0)/1000);gSave("match",s,(a,b)=>a<b);$("app").insertAdjacentHTML("beforeend",`<div class="fb ok"><b>🏆 Terminé en ${s} s</b>Meilleur temps : ${S.gbest.match} s</div><button class="p" id="again" style="width:100%">Rejouer</button>`);$("again").onclick=gMatch;return}
+   draw()});
+ };
+ draw();
+ gT=setInterval(()=>{const el=$("timer");if(!el){clearInterval(gT);return}el.textContent=Math.round((Date.now()-t0)/1000)+" s"},500);
+}
+function gCards(){
+ clearInterval(gT);
+ const deck=gsamp(12);let i=0,flip=false,known=0;
+ const draw=()=>{
+  if(i>=deck.length){gSave("cards",known,(a,b)=>a>b);$("app").innerHTML=`<div class="card"><p class="tag">Cartes</p><p class="q">${known}/${deck.length} sus</p><p class="mut">Les mots « à revoir » reviendront dans une prochaine session.</p></div><button class="p" id="again" style="width:100%">Rejouer</button><button id="bk" style="width:100%;margin-top:8px">← Jeux</button>`;$("again").onclick=gCards;$("bk").onclick=backHub;return}
+  const c=deck[i];
+  $("app").innerHTML=`<div class="row"><button id="bk">← Jeux</button><span class="mut">${i+1}/${deck.length}</span></div><div class="bar"><i style="width:${i/deck.length*100}%"></i></div><div class="flash" id="card">${flip?`<b>${esc(c[1])}</b><div class="mut">${esc(c[2])}</div>`:`<b>${esc(c[0])}</b><div class="mut">Touche la carte pour voir la traduction</div>`}</div><div class="row"><button id="rev">🔁 À revoir</button><button id="ok" class="p">✅ Je savais</button></div>`;
+  $("bk").onclick=backHub;
+  $("card").onclick=()=>{if(!flip){flip=true;say(c[0],null,0.9);draw()}};
+  $("rev").onclick=()=>{i++;flip=false;draw()};
+  $("ok").onclick=()=>{known++;i++;flip=false;draw()};
+ };
+ draw();
+}
+function gQuiz(){
+ clearInterval(gT);
+ const Q=gsamp(10).map(x=>({en:x[0],ok:x[1],o:shuffle([x[1]].concat(shuffle(GBANK.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1])))}));
+ let i=0,score=0;
+ const draw=()=>{
+  if(i>=Q.length){gSave("quiz",score,(a,b)=>a>b);$("app").innerHTML=`<div class="card"><p class="tag">Quiz éclair</p><p class="q">${score}/${Q.length}</p><p class="mut">Meilleur score : ${S.gbest.quiz}/${Q.length}</p></div><button class="p" id="again" style="width:100%">Rejouer</button><button id="bk" style="width:100%;margin-top:8px">← Jeux</button>`;$("again").onclick=gQuiz;$("bk").onclick=backHub;return}
+  const q=Q[i];
+  $("app").innerHTML=`<div class="card"><div class="row"><button id="bk">← Jeux</button><span class="mut">${i+1}/${Q.length} · ${score} pts</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="tag">Que signifie</p><p class="q">« ${esc(q.en)} »</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  $("bk").onclick=backHub;
+  $("app").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+   const ok=q.o[+b.dataset.k]===q.ok;if(ok)score++;
+   $("app").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(q.o[+x.dataset.k]===q.ok)x.classList.add("on")});
+   if(!ok)b.classList.add("bad");
+   $("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"✓ Juste !":"✗ Raté"}</b>${ok?"":`La bonne réponse : ${esc(q.ok)}`}</div><div class="row"><span></span><button class="p" id="nx">Suivant →</button></div>`;
+   $("nx").onclick=()=>{i++;draw()};
+  });
+ };
+ draw();
+}
+function gCloze(){
+ clearInterval(gT);
+ const pool=GBANK.map(x=>{const t=x[0].replace(/^to /,"");const idx=x[2].toLowerCase().indexOf(t.toLowerCase());return idx<0?null:{t,fr:x[1],sent:x[2].slice(0,idx)+" _____ "+x[2].slice(idx+t.length)}}).filter(Boolean);
+ const Q=shuffle(pool).slice(0,10).map(p=>({sent:p.sent,ok:p.t,fr:p.fr,o:shuffle([p.t].concat(shuffle(pool.filter(y=>y.t!==p.t)).slice(0,3).map(y=>y.t)))}));
+ let i=0,score=0;
+ const draw=()=>{
+  if(i>=Q.length){gSave("cloze",score,(a,b)=>a>b);$("app").innerHTML=`<div class="card"><p class="tag">Complète la phrase</p><p class="q">${score}/${Q.length}</p><p class="mut">Meilleur score : ${S.gbest.cloze}/${Q.length}</p></div><button class="p" id="again" style="width:100%">Rejouer</button><button id="bk" style="width:100%;margin-top:8px">← Jeux</button>`;$("again").onclick=gCloze;$("bk").onclick=backHub;return}
+  const q=Q[i];
+  $("app").innerHTML=`<div class="card"><div class="row"><button id="bk">← Jeux</button><span class="mut">${i+1}/${Q.length} · ${score} pts</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="q">${esc(q.sent)}</p><p class="mut">Quelle expression manque ?</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  $("bk").onclick=backHub;
+  $("app").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+   const ok=q.o[+b.dataset.k]===q.ok;if(ok)score++;
+   $("app").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(q.o[+x.dataset.k]===q.ok)x.classList.add("on")});
+   if(!ok)b.classList.add("bad");
+   $("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"✓ Juste !":"✗ Raté"}</b>${ok?"":`Réponse : ${esc(q.ok)} (${esc(q.fr)})`}</div><div class="row"><span></span><button class="p" id="nx">Suivant →</button></div>`;
+   $("nx").onclick=()=>{i++;draw()};
+  });
+ };
+ draw();
+}
+function gChrono(){
+ clearInterval(gT);
+ let pts=0,left=60,q=null;
+ const next=()=>{const x=gsamp(1)[0];q={en:x[0],ok:x[1],o:shuffle([x[1]].concat(shuffle(GBANK.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1])))}};
+ const end=()=>{clearInterval(gT);gSave("chrono",pts,(a,b)=>a>b);$("app").innerHTML=`<div class="card"><p class="tag">Chrono terminé</p><p class="q">${pts} point(s)</p><p class="mut">Meilleur : ${S.gbest.chrono} pts</p></div><button class="p" id="again" style="width:100%">Rejouer</button><button id="bk" style="width:100%;margin-top:8px">← Jeux</button>`;$("again").onclick=gChrono;$("bk").onclick=backHub};
+ const draw=()=>{
+  $("app").innerHTML=`<div class="card"><div class="row"><button id="bk">← Jeux</button><b id="timer">${left} s</b><span class="mut">${pts} pts</span></div><div class="bar"><i style="width:${left/60*100}%"></i></div><p class="q">« ${esc(q.en)} »</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`;
+  $("bk").onclick=backHub;
+  $("app").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(q.o[+b.dataset.k]===q.ok)pts++;else pts=Math.max(0,pts-1);next();draw()});
+ };
+ next();draw();
+ gT=setInterval(()=>{const el=$("timer");if(!el){clearInterval(gT);return}left--;if(left<=0){end();return}el.textContent=left+" s";const bar=$("app").querySelector(".bar i");if(bar)bar.style.width=(left/60*100)+"%"},1000);
+}
+document.querySelector(".tabs").insertAdjacentHTML("beforeend",'<button id="t5">🎮<br>Jeux</button>');
+$("t5").onclick=()=>{stopAll();EX=null;view="games";show()};
+$("t1").insertAdjacentElement("afterend",$("t5"));
+const _show2=show;
+show=function(){
+ if(view==="games"){pills();["t1","t2","t3","t4"].forEach(i=>{if($(i))$(i).className=""});$("t5").className="on";return gamesHub2()}
+ if($("t5"))$("t5").className="";
+ return _show2();
+};
+function gamesHub2(){
+ const g=S.gbest||{},cat=S.gcat||"tous";
+ const chips=Object.entries(CATS).map(([k,v])=>`<button data-c="${k}" class="${cat===k?"on":""}">${v}</button>`).join("");
+ const n=(cat==="tous"?GBANK:GBANK.filter(x=>x[3]===cat)).length;
+ const card=(id,ico,t,d,b)=>`<button class="card gcard" id="${id}"><span class="gico">${ico}</span><span style="flex:1"><b>${t}</b><br><span class="mut">${d}</span></span><span class="mut">${b}</span></button>`;
+ $("app").innerHTML=`<div class="card hero"><div class="mascot">🎮</div><div><p class="tag">Jeux</p><p class="q">Entraîne-toi sans limite</p><p class="mut" style="margin:0">${n} expressions dans cette catégorie</p></div></div><div class="topics">${chips}</div>`+
+ card("g1","🔗","Associer les mots","6 paires, contre la montre",g.match!=null?g.match+" s":"—")+
+ card("g2","🃏","Cartes","Retourne et révise",g.cards!=null?g.cards+" sus":"—")+
+ card("g3","⚡","Quiz éclair","10 questions, 4 choix",g.quiz!=null?g.quiz+"/10":"—")+
+ card("g4","✏️","Complète la phrase","Trouve le mot manquant",g.cloze!=null?g.cloze+"/10":"—")+
+ card("g5","⏱️","Chrono 60 s","Le maximum de bonnes réponses",g.chrono!=null?g.chrono+" pts":"—")+
+ card("g6","🧩","Connecteurs logiques","although, however, unless…",g.conn!=null?g.conn+"/10":"—");
+ $("app").querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{S.gcat=b.dataset.c;persist();gamesHub2()});
+ [["g1",gMatch],["g2",gCards],["g3",gQuiz],["g4",gCloze],["g5",gChrono],["g6",gConn]].forEach(([id,f])=>$(id).onclick=f);
+}
+function runMC(Q,title,key,again){
+ let i=0,score=0;
+ const draw=()=>{
+  if(i>=Q.length){gSave(key,score,(a,b)=>a>b);$("app").innerHTML=`<div class="card"><p class="tag">${title}</p><p class="q">${score}/${Q.length}</p><p class="mut">Meilleur : ${S.gbest[key]}/${Q.length}</p></div><button class="p" id="again" style="width:100%">Rejouer</button><button id="bk" style="width:100%;margin-top:8px">← Jeux</button>`;$("again").onclick=again;$("bk").onclick=backHub;return}
+  const q=Q[i];
+  $("app").innerHTML=`<div class="card"><div class="row"><button id="bk">← Jeux</button><span class="mut">${i+1}/${Q.length} · ${score} pts</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="q2">${esc(q.q)}</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div>`;
+  $("bk").onclick=backHub;
+  $("app").querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+   const ok=q.o[+b.dataset.k]===q.ok;if(ok)score++;
+   $("app").querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(q.o[+x.dataset.k]===q.ok)x.classList.add("on")});
+   if(!ok)b.classList.add("bad");
+   $("fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}"><b>${ok?"✓ Juste !":"✗ Raté"}</b>${q.why?`<p style="margin:6px 0 0">${esc(q.why)}</p>`:""}${ok?"":`<div>Réponse : <i>${esc(q.ok)}</i></div>`}</div><div class="row"><span></span><button class="p" id="nx">Suivant →</button></div>`;
+   $("nx").onclick=()=>{i++;draw()};
+  });
+ };
+ draw();
+}
+function gConn(){
+ clearInterval(gT);
+ const Q=shuffle(CONN.slice()).slice(0,10).map(s=>{const p=s.split("|");const opts=p[1].split(";");const ok=opts[+p[2]];return{q:p[0],ok,o:shuffle(opts),why:p[3]}});
+ runMC(Q,"Connecteurs logiques","conn",gConn);
+}
+function astaSVG(look,s){s=s||64;try{const im=localStorage.getItem("astaImg");if(im)return `<img src="${im}" width="${s}" height="${s}" alt="Asta" style="border-radius:50%;object-fit:cover;border:2px solid #f2c14e">`}catch(e){}const band=look===1?"#f2c14e":"#14161c";return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-label="Asta"><path d="M18 42 L8 20 L28 30 L24 8 L40 26 L46 2 L54 26 L66 4 L70 28 L86 14 L80 38 L96 36 L82 52 L30 52Z" fill="#c9ccd4"/><circle cx="50" cy="60" r="30" fill="#f1c9a5"/><path d="M20 46 Q50 22 80 46 L80 36 Q50 14 20 36Z" fill="#c9ccd4"/><rect x="18" y="32" width="64" height="12" rx="4" fill="${band}"/><path d="M34 34 L46 40 L40 30Z" fill="#c8323c"/><path d="M56 42 L70 30 L60 46Z" fill="#c8323c"/><circle cx="40" cy="58" r="5" fill="#fff"/><circle cx="60" cy="58" r="5" fill="#fff"/><circle cx="41" cy="58" r="3" fill="#3fbf6f"/><circle cx="61" cy="58" r="3" fill="#3fbf6f"/><path d="M42 72 Q50 78 58 72" stroke="#7a3e1d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M54 33 l4 -6 l4 6 l-4 6z" fill="#f2c14e"/></svg>`}
+function hintOf(a){const w=String(a).split(" ");return w.length+" mot"+(w.length>1?"s":"")+", commence par « "+String(a).slice(0,2)+" »"}
+function drawMc2(q,qa){
+ if(!/___/.test(q.q))return drawMc(q,qa);
+ let wrongs=0;
+ qa.innerHTML=`<p class="q2">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join("")}</div><div id="hint" class="mut"></div><div class="row"><span></span><button id="skip">Passer</button></div>`;
+ const btns=qa.querySelectorAll(".opts button");qa.dataset.en="1";
+ btns.forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  if(i===q.a){btns.forEach(x=>x.disabled=true);b.classList.add("on");grade(wrongs===0,"",q.why,"",false);return}
+  wrongs++;b.disabled=true;b.classList.add("bad");
+  $("hint").textContent="Pas tout à fait. Indice : "+hintOf(q.o[q.a]);
+ });
+ $("skip").onclick=()=>{btns.forEach(x=>x.disabled=true);grade(false,"",q.why,"",false)};
+}
+function drawBuild2(q,qa){
+ const words=q.en[0].split(" ").concat(q.x||[]).sort(()=>Math.random()-.5);
+ let sel=[],wrongs=0;
+ qa.innerHTML=`<p class="mut" style="margin:0">Traduis en anglais :</p><p class="q2">${esc(q.fr)}</p><div class="zone" id="zone"></div><div class="tiles" id="tiles"></div><div id="hint" class="mut"></div><div class="row"><button id="clr">Effacer</button><button id="skip">Passer</button><button class="p" id="chk" disabled>Vérifier</button></div>`;
+ const draw=()=>{
+  $("zone").innerHTML=sel.map((k,i)=>`<button class="on" data-z="${i}">${esc(words[k])}</button>`).join("");
+  $("tiles").innerHTML=words.map((w,k)=>sel.includes(k)?"":`<button data-k="${k}">${esc(w)}</button>`).join("");
+  $("chk").disabled=!sel.length;
+  $("zone").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.z,1);draw()});
+  $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.k);draw()});
+ };
+ draw();
+ $("clr").onclick=()=>{sel=[];draw()};
+ $("chk").onclick=()=>{
+  const u=sel.map(k=>words[k]).join(" ");
+  if(q.en.some(x=>norm(x)===norm(u))){
+   $("chk").disabled=true;$("clr").disabled=true;$("skip").disabled=true;
+   $("zone").querySelectorAll("button").forEach(b=>b.disabled=true);$("tiles").innerHTML="";
+   grade(wrongs===0,"",q.why,"",false);return}
+  wrongs++;$("hint").textContent="Ce n’est pas encore ça. Indice : "+hintOf(q.en[0]);
+ };
+ $("skip").onclick=()=>{$("chk").disabled=true;$("clr").disabled=true;$("skip").disabled=true;grade(false,"",q.why,"",false)};
+}
+const REG=[{n:"Village natal",ac:"#2fa35a",sh:"#16713c",g:"#1d2a1e"},{n:"Capitale",ac:"#3a6fd8",sh:"#24479a",g:"#1b2140"},{n:"Académie des mages",ac:"#8a4fd6",sh:"#5a2fa0",g:"#261a3d"},{n:"Sommet du monde",ac:"#c8323c",sh:"#7a1b22",g:"#3a1418"}];
+function regionIdx(){let c=9;for(let k=0;k<10;k++){if(chapDoneN(k)<10){c=k;break}}return Math.min(3,Math.floor(c/3))}
+function applyWorld(){
+ const r=REG[regionIdx()],st=document.documentElement.style;
+ st.setProperty("--ac",r.ac);st.setProperty("--shadow",r.sh);
+ document.body.style.background=`radial-gradient(circle at 50% 0,${r.g} 0,#0e1015 55%) fixed`;
+ const h=document.querySelector("h1");if(h)h.textContent="🍀 Clover English · "+r.n;
+ if($("t3"))$("t3").innerHTML=astaSVG(S.look||0,26)+"<br>Asta";
+ if($("t4"))$("t4").innerHTML="📖<br>Grimoire";
+}
+const _show3=show;
+show=function(){applyWorld();return _show3()};
+function drawBuild3(q,qa){
+ const words=q.en[0].split(" ").concat(q.x||[]).sort(()=>Math.random()-.5);
+ let sel=[];
+ qa.innerHTML=`<p class="mut" style="margin:0">Traduis en anglais :</p><p class="q2">${esc(q.fr)}</p><div class="zone" id="zone"></div><div class="tiles" id="tiles"></div><div class="row"><button id="clr">Effacer</button><button id="skip">Passer</button><button class="p" id="chk" disabled>Vérifier</button></div>`;
+ const lock=()=>{["chk","clr","skip"].forEach(id=>$(id).disabled=true);$("zone").querySelectorAll("button").forEach(b=>b.disabled=true);$("tiles").innerHTML=""};
+ const draw=()=>{
+  $("zone").innerHTML=sel.map((k,i)=>`<button class="on" data-z="${i}">${esc(words[k])}</button>`).join("");
+  $("tiles").innerHTML=words.map((w,k)=>sel.includes(k)?"":`<button data-k="${k}">${esc(w)}</button>`).join("");
+  $("chk").disabled=!sel.length;
+  $("zone").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.z,1);draw()});
+  $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.k);draw()});
+ };
+ draw();
+ $("clr").onclick=()=>{sel=[];draw()};
+ $("chk").onclick=()=>{const u=sel.map(k=>words[k]).join(" ");const ok=q.en.some(x=>norm(x)===norm(u));lock();grade(ok,q.en[0],q.why,u,true)};
+ $("skip").onclick=()=>{lock();grade(false,q.en[0],q.why,"",true)};
+}
+function drawBuild4(q,qa){
+ const words=q.en[0].split(" ").concat(q.x||[]).sort(()=>Math.random()-.5);
+ let sel=[];
+ qa.innerHTML=`<p class="mut" style="margin:0">Traduis en anglais :</p><p class="q2">${esc(q.fr)}</p><div class="zone" id="zone"></div><div class="tiles" id="tiles"></div><div class="row actions"><button class="b-clr" id="clr">⟲ Effacer</button><button class="b-skip" id="skip">⏭ Passer</button><button class="b-chk" id="chk" disabled>✔ Vérifier</button></div>`;
+ const lock=()=>{["chk","clr","skip"].forEach(id=>$(id).disabled=true);$("zone").querySelectorAll("button").forEach(b=>b.disabled=true);$("tiles").innerHTML=""};
+ const draw=()=>{
+  $("zone").innerHTML=sel.map((k,i)=>`<button class="on" data-z="${i}">${esc(words[k])}</button>`).join("");
+  $("tiles").innerHTML=words.map((w,k)=>sel.includes(k)?"":`<button data-k="${k}">${esc(w)}</button>`).join("");
+  $("chk").disabled=!sel.length;
+  $("zone").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.splice(+b.dataset.z,1);draw()});
+  $("tiles").querySelectorAll("button").forEach(b=>b.onclick=()=>{sel.push(+b.dataset.k);draw()});
+ };
+ draw();
+ $("clr").onclick=()=>{sel=[];draw()};
+ $("chk").onclick=()=>{
+  try{const u=sel.map(k=>words[k]).join(" ");const ok=q.en.some(x=>norm(x)===norm(u));lock();grade(ok,q.en[0],q.why,u,true)}
+  catch(e){$("fb").innerHTML=`<p class="mut">Erreur de validation : ${esc(e.message)}</p>`}
+ };
+ $("skip").onclick=()=>{lock();grade(false,q.en[0],q.why,"",true)};
+}
+function saveRun(){S.run={c:EX.c,slot:EX.slot,type:EX.type,title:EX.title,passage:EX.passage,qs:EX.qs,i:EX.i,res:EX.res,chat:EX.chat,persona:EX.persona,scene:EX.scene,sent:EX.sent,lastFixes:EX.lastFixes,best:EX.best||0,combo:EX.combo||0};persist()}
+function resumeRun(){if(!S.run)return;stopAll();EX=Object.assign({},S.run);view="ex";playQ()}
+const _show4=show;
+show=function(){const out=_show4();if(view==="home"&&S.run&&!EX&&$("app")){$("app").insertAdjacentHTML("afterbegin",`<div class="card hero"><div class="mascot">${astaSVG(S.look||0,56)}</div><div><p class="tag">Mission en cours</p><p class="q">${esc(S.run.title)}</p><p class="mut" style="margin:0">Question ${S.run.i+1}/${S.run.qs.length}</p></div></div><button class="p" id="resume" style="width:100%;margin-bottom:12px">▶ Reprendre la série</button>`);$("resume").onclick=resumeRun}return out};
+const VUSED=[];
+function bankVocab(){
+ const pool=GBANK.filter(x=>!VUSED.includes(x[0]));
+ const pick=shuffle(pool.length>=5?pool:GBANK.slice()).slice(0,5);
+ pick.forEach(x=>VUSED.push(x[0]));
+ while(VUSED.length>80)VUSED.shift();
+ return pick.map(x=>{const o=shuffle([x[1]].concat(shuffle(GBANK.filter(y=>y[1]!==x[1])).slice(0,3).map(y=>y[1])));return{k:"mc",q:"« "+x[0]+" » signifie :",o,a:o.indexOf(x[1]),why:"Exemple : "+x[2]}});
+}
+function mixIn(a,b){b.forEach(x=>{const p=Math.floor(Math.random()*(a.length+1));a.splice(p,0,x)});return a}
+const XPG={match:()=>20,cards:()=>10,quiz:v=>v*4,cloze:v=>v*4,chrono:v=>v*3,conn:v=>v*5};
+function gameXP(k,v){return Math.max(5,Math.round(XPG[k]?XPG[k](v):5))}
+const RANKS=["Novice","Apprenti","Mage","Chevalier","Capitaine","Roi des mages"];
+function rankOf(){return Math.floor(S.xp/100)}
+function rankName(){return RANKS[Math.min(RANKS.length-1,rankOf())]}
+function speakTarget(q){
+ try{
+  let t="";
+  if(q.vocab){const m=String(q.q).match(/«\s*(.+?)\s*»/);if(m)t=m[1]}
+  else if(q.k==="build")t=q.en[0];
+  else if(q.k==="speak")t=q.en;
+  else if(q.k==="mc"&&/___/.test(q.q))t=String(q.q).replace("___",q.o[q.a]);
+  if(t)say(t,null,0.95);
+ }catch(e){}
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".tiles button,.zone button,[data-l],[data-en] .opts button");
+ if(!b)return;
+ const t=b.textContent.replace(/[⟲⏭✔]/g,"").trim();
+ if(/^[A-Za-z’' ,.!?-]+$/.test(t))say(t,null,0.9);
+});
+function parcoursOld(){
+ let bilan=null,cur=null;
+ for(let c=0;c<10;c++){
+  if(testDue(c)){bilan=c;break}
+  if(!unlocked(c))break;
+  const d=S.ch[c]||{};let found=false;
+  for(let s=0;s<10;s++){if(d[s]===undefined){cur={c,s};found=true;break}}
+  if(found)break;
+ }
+ const doneTotal=[0,1,2,3,4,5,6,7,8,9].reduce((a,c)=>a+chapDoneN(c),0);
+ let main;
+ if(bilan!==null)main=`<div class="card"><p class="tag">Étape bilan</p><p class="q">🏁 Bilan de niveau</p><p class="mut">12 questions pour mesurer tes progrès et recaler ta barre vers B2.</p><button class="p" id="go">Commencer le bilan</button></div>`;
+ else if(cur){const t=typeAt(cur.c,cur.s);main=`<div class="card"><p class="tag">Prochaine mission</p><p class="q">${ICO[t]} ${LBL[t]}</p><p class="mut">Mission ${doneTotal+1} sur 100</p><button class="p" id="go">Commencer</button></div>`}
+ else main=`<div class="card"><p class="q">🏆 Parcours terminé !</p></div>`;
+ const grid=[...Array(100)].map((_,g)=>{const c=Math.floor(g/10),s=g%10;const done=(S.ch[c]||{})[s]!==undefined;const isCur=cur&&cur.c===c&&cur.s===s;return `<div class="dg ${done?"d":isCur?"c":""}"></div>`}).join("");
+ $("app").innerHTML=`<div class="card"><p class="tag">Ta progression vers B2</p>${levelBar()}</div>${main}<div class="card"><p class="tag">Missions réussies : ${doneTotal}/100</p><div class="dotgrid">${grid}</div></div><button id="bonus" style="width:100%">🎲 Mission bonus (ne compte pas dans le parcours)</button>`;
+ if($("go"))$("go").onclick=()=>{bilan!==null?startEx(bilan,-2):startEx(cur.c,cur.s)};
+ $("bonus").onclick=()=>startEx(cur?cur.c:(bilan!==null?bilan:0),-1);
+}
+const TOPICS={libre:"Libre",actu:"Actu",histoire:"Histoire",geo:"Géographie",anec:"Anecdotes"};
+const TOPIC_HINT={libre:"Parle de ce qui intéresse l’élève.",actu:"Parle des grandes tendances du monde. Si l’élève demande une information très récente, dis honnêtement que tu n’en es pas sûr et invite-le à vérifier dans un journal.",histoire:"Partage des faits d’histoire précis et vérifiables.",geo:"Partage des faits de géographie : pays, villes, climats, langues, fleuves, cultures.",anec:"Partage des anecdotes surprenantes et vérifiables."};
+const ASTA_OPEN="Hey! I'm Asta! Nice to meet you! So, what's your name, and where do you come from?";
+const ASTA_PERSONA="Asta, un jeune homme plein d’énergie et de détermination, élevé dans un petit village de campagne entouré de champs verts et de collines. Il est enthousiaste, courageux, un peu maladroit, très curieux du monde, drôle et sincère. Il rêve de réussir grâce au travail acharné et n’abandonne jamais. Il parle en anglais simple et chaleureux, par phrases courtes, adapté au niveau B1/B2 de l’élève. Il réagit avec émotion (« Whoa! », « No way! »), pose des questions, avoue quand il ne sait pas, et raconte parfois un souvenir de son village. Il se souvient de ce que l’élève lui a dit et y fait naturellement référence.";
+Object.assign(TOPICS,{entretien:"Entretien",logement:"Logement",reunion:"Réunion",soiree:"Soirée",service:"Service client"});
+Object.assign(TOPIC_HINT,{entretien:"Jeu de rôle : tu es le candidat, Asta est le recruteur. Objectif : convaincre et décrocher le poste. Pose-lui des questions sur l’équipe et le salaire.",logement:"Jeu de rôle : tu visites un appartement, Asta est le propriétaire. Objectif : négocier le loyer et les conditions. Demande les charges, la durée du bail et les règles.",reunion:"Jeu de rôle : vous êtes dans une réunion d’équipe, Asta présente un projet. Objectif : donner ton avis et proposer une idée.",soiree:"Jeu de rôle : une soirée entre amis, Asta te présente à son groupe. Objectif : faire connaissance, raconter quelque chose de toi et proposer une sortie.",service:"Jeu de rôle : tu appelles le service client d’une banque, Asta est l’agent. Objectif : résoudre un problème de carte bancaire."});
+function setStatus(t){const el=$("status");if(el)el.textContent=t}
+const IDLE="Appuie sur le micro et parle en anglais";
+function talk(){
+ const T=S.talk;
+ if(!T.msgs.length){T.msgs=[{who:"ai",t:ASTA_OPEN}];persist()}
+ const hasMic=!!DICT;
+ const lastAi=[...T.msgs].reverse().find(m=>m.who==="ai")||{t:ASTA_OPEN};
+ const lastMe=[...T.msgs].reverse().find(m=>m.who==="me");
+ const topics=Object.entries(TOPICS).map(([k,v])=>`<button data-tp="${k}" class="${T.topic===k?"on":""}">${v}</button>`).join("");
+ const log=T.msgs.map(m=>`<div class="bub ${m.who}">${esc(m.t)}</div>`+(m.fixes&&m.fixes.length?m.fixes.map(f=>`<div class="fixline">✏️ « ${esc(f.wrong)} » → <b>${esc(f.right)}</b><br>${esc(f.why||"")}</div>`).join(""):"")+(m.note?`<div class="note">💡 ${esc(m.note)}</div>`:"")).join("");
+ const mem=T.facts.length?`<p class="mut" style="margin:6px 0">🧠 Asta se souvient : ${T.facts.slice(-6).map(f=>esc(f)).join(" · ")}</p>`:"";
+ const fixes=lastMe&&lastMe.fixes&&lastMe.fixes.length&&T.msgs[T.msgs.length-1]===lastAi?lastMe.fixes:[];
+ $("app").innerHTML=`<div class="card"><div style="text-align:center">${astaSVG(S.look||0,96)}</div><div class="topics">${topics}</div><button id="mic" class="orb" ${hasMic?"":"disabled"}>🎤</button><p id="status" class="mut" style="text-align:center">${hasMic?IDLE:"Le micro n’est pas disponible dans ce navigateur : écris ci-dessous."}</p><div class="line" id="line">${esc(lastAi.t)}</div><div id="lastfix">${fixes.map(f=>`<div class="fixline" style="align-self:center;text-align:center">✏️ « ${esc(f.wrong)} » → <b>${esc(f.right)}</b> · ${esc(f.why||"")}</div>`).join("")}</div><div class="row" style="justify-content:center"><button id="replay">🔊 Réécouter Asta</button></div>${mem}</div>
+ <div class="card"><textarea id="ta" placeholder="Ou écris en anglais à Asta…"></textarea><div class="row"><button id="clear">Nouvelle conversation</button><button class="p" id="send">Envoyer</button></div></div>
+ <div class="card"><details><summary class="mut">Transcription (${T.msgs.length} messages)</summary><div class="chat" id="chat">${log}</div></details></div>`;
+ $("chat").scrollTop=1e6;
+ $("app").querySelectorAll("button[data-tp]").forEach(b=>b.onclick=()=>{T.topic=b.dataset.tp;persist();talk()});
+ $("mic").onclick=()=>{if(!DICT)return;if(dictRec){stopListen(false);return}micTurn()};
+ $("replay").onclick=()=>say(lastAi.t);
+ $("send").onclick=()=>{const v=$("ta").value.trim();if(v){sendTurn(v)}};
+ $("clear").onclick=()=>{T.msgs=[];persist();talk()};
+}
+async function micTurn(){
+ try{speechSynthesis.cancel()}catch(e){}
+ $("mic").classList.add("live");setStatus("🎤 Je t’écoute… appuie pour arrêter");
+ try{
+  const t=await listen();
+  $("mic").classList.remove("live");
+  if(!t){setStatus("Je n’ai rien entendu. Appuie pour réessayer.");return}
+  sendTurn(t);
+ }catch(e){$("mic").classList.remove("live");setStatus("Le micro n’a pas répondu. Appuie pour réessayer.")}
+}
+async function sendTurn(txt){
+ if(!sampleFn){setStatus("Asta a besoin de l’accès à Claude pour répondre.");return}
+ const mic=$("mic");if(mic)mic.disabled=true;
+ const ta=$("ta");if(ta)ta.value="";
+ setStatus("Asta réfléchit…");
+ try{
+  const reply=await askAsta(txt);
+  view="talk";talk();
+  setStatus("🔊 Asta te répond…");
+  $("mic")&&$("mic").classList.add("speak");
+  say(reply,()=>{if($("mic")){$("mic").classList.remove("speak");$("mic").disabled=!DICT}setStatus(IDLE)});
+ }catch(e){
+  if($("mic"))$("mic").disabled=!DICT;
+  setStatus("Asta n’a pas pu répondre. Réessaie dans un instant.");
+ }
+}
+function progress(){
+ const dots=[6,5,4,3,2,1,0].map(i=>{const k=S.days[ago(i)]||0;return `<div class="dot ${k>=GOAL?"d":""}">${ago(i).slice(8)}</div>`}).join("");
+ const stat=Object.keys(LBL).filter(t=>t!=="test"&&t!=="chat").map(t=>{let sum=0,k=0;Object.keys(S.ch).forEach(c=>typesFor(+c).forEach((tt,s)=>{const v=S.ch[c][s];if(tt===t&&v!==undefined){sum+=v;k++}}));return[t,k?Math.round(sum/k*100):null,k]});
+ const tests=Object.entries(S.tests).map(([c,t])=>`<div class="row"><span>Bilan ${Math.round((+c+1)/3)}</span><span class="mut">${t.acc} % · ${lvlLabel(t.lvl)}</span></div>`).join("")||`<p class="mut">Aucun bilan encore.</p>`;
+ const vocP=S.voc.n?Math.round(S.voc.ok/S.voc.n*100)+" % ("+S.voc.n+" mots)":"—";
+ $("app").innerHTML=`<div class="card"><p class="tag">Niveau</p>${levelBar()}</div>
+ <div class="card"><p class="tag">7 derniers jours (objectif : ${GOAL} missions par jour)</p><div class="row" style="justify-content:flex-start">${dots}</div><p class="mut">Série : <b>${streak()}</b> jour${streak()>1?"s":""} · ${S.n} missions faites · ${S.xp} XP</p></div>
+ <div class="card"><p class="tag">Réussite par type d’exercice</p>${stat.map(([t,p,k])=>`<div class="row"><span>${ICO[t]} ${LBL[t]}</span><span class="mut">${p===null?"—":p+" % ("+k+")"}</span></div><div class="bar"><i style="width:${p||0}%"></i></div>`).join("")}</div>
+ <div class="card"><p class="tag">Vocabulaire</p><p>Réussite aux mots de la semaine : <b>${vocP}</b></p></div>
+ <div class="card"><p class="tag">Bilans de niveau</p>${tests}</div>
+ <div class="row"><span></span><button id="rs">${resetArm?"Confirmer la remise à zéro":"Remettre à zéro"}</button></div>`;
+ $("rs").onclick=()=>{if(!resetArm){resetArm=true;progress();return}resetArm=false;S=load0();persist();show()};
+}
+async function initCaps(){
+ if(!window.claude||!claude.use)return;
+ try{const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+  if(db&&user){const id=await user.id();const d=db.collection("data/users/"+id).doc("progress2");
+   const snap=await d.get();dbDoc=d;
+   if(snap.exists){const r=snap.data();if((r.upd||0)>(S.upd||0)){S=Object.assign(load0(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}
+   else if(S.n>0)persist();
+   if(view!=="ex")show()}}catch(e){}
+ try{sampleFn=await claude.use("sample")}catch(e){}
+ try{DICT=await claude.use("dictation");
+  if(DICT){
+   DICT.onPartial(({text})=>{if(dictRec){dictRec.live=text;const el=$("live")||$("status");if(el)el.textContent=text}});
+   DICT.onFinal(({text})=>{if(dictRec)dictRec.txt+=(dictRec.txt?" ":"")+text});
+   DICT.onState(({state})=>{if(state==="idle"&&dictRec){const r=dictRec;dictRec=null;if(!r.discard)r.res((r.txt||r.live||"").trim())}});
+  }}catch(e){DICT=null}
+}
+$("t1").onclick=()=>{stopAll();EX=null;view="home";show()};
+$("t2").onclick=()=>{stopAll();EX=null;view="prog";show()};
+$("t3").onclick=()=>{stopAll();EX=null;view="talk";show()};
+show();initCaps();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
